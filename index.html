@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学級編成 basic 2.0｜はじめての使い方</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:#edf3f5;color:#203648;font:16px/1.8 "Yu Gothic Medium","Meiryo",sans-serif}main{max-width:900px;margin:auto;padding:30px 18px}header,article{padding:clamp(18px,4vw,44px);border-radius:16px;margin-bottom:22px;background:white}header{background:#163550;color:white}small{letter-spacing:.08em;font-weight:bold}h1,h2,h3,p{margin:0 0 .5em}h1{font-size:clamp(24px,5vw,36px)}nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}nav a,button{font:inherit;font-weight:bold;background:white;color:#163550;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer}button{background:#cdece6}nav a:hover,button:hover{background:#ffdfa3}article{--ink:#08685e;border-top:6px solid var(--ink);counter-reset:step}#use{--ink:#245995}h2{color:var(--ink);font-size:1.55em}h3{font-size:1.12em;margin-top:1.35em;display:flex;align-items:baseline;gap:10px}h3:before{counter-increment:step;content:counter(step);background:var(--ink);color:white;text-align:center;border-radius:50%;flex:none;width:1.75em;line-height:1.75}table{width:100%;border-collapse:collapse;font-size:.95em;margin:10px 0}th,td{padding:8px 10px;border-bottom:1px solid #d6e2e5;text-align:left;vertical-align:top}th{background:#eaf1f4}td:first-child{font-weight:bold;color:var(--ink)}.sheet{text-align:center;overflow:auto}.sheet table{min-width:470px}.sheet :is(td,th){text-align:center;border:1px solid #b6cacc;padding:5px}.sheet td:last-child{background:#def4ec}aside,footer{padding:12px 16px;background:#fff3dc;border-left:4px solid #db912b;margin:14px 0}footer{background:#eaf5f3;border-color:var(--ink)}a{color:#174f81}b{color:var(--ink)}.links{display:flex;justify-content:space-between}section{break-inside:avoid} @media(max-width:540px){main{padding:10px}body{font-size:15px}th,td{padding:6px}td:first-child{width:29%}h2{font-size:1.32em}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;font-size:10pt;line-height:1.48}main,article{padding:0;margin:0;max-width:none}article{border:none}header,.links{display:none}article:before{content:"学級編成 basic 2.0　／　はじめての使い方";font-size:9pt}#use{break-before:page}h3{margin:10pt 0 3pt}table{margin:4pt 0}td,th,.sheet :is(td,th){padding:3pt 5pt}.sheet{overflow:visible}aside,footer{padding:5pt 8pt;margin:6pt 0}h3:before{color:var(--ink);border:1px solid}tr,aside,footer{break-inside:avoid}}
+</style>
+<main id="top"><header><small>先生用ガイド　／　学級編成 basic 2.0</small>
+<h1>はじめての学級編成</h1><p>名簿を準備する先生は①から、入力済みの名簿で案を作る先生は②からお読みください。</p>
+<nav><a href="#list">① 名簿の記入方法 ↓</a><a href="#use">② 操作の仕方 ↓</a><button onclick="window.print()">印刷・PDF保存</button></nav></header>
+<article id="list"><h2>① 名簿の記入方法</h2>
+<p>担当者が用意したGoogleスプレッドシートを開きます。画面下のタブでシートを切り替えます。見本を使う場合は、名簿や条件に見本の行が残らないようにしましょう。</p>
+<section><h3>「設定」に組の名前を書く</h3>
+<p>1行目の見出しを残し、<b>2行目から</b>A列に新しい組、B列に今の組を縦に並べます。例えば、A2、A3、A4にそれぞれ A、B、C、B2、B3、B4にそれぞれ 1、2、3 と入力します。左右の組の行き先を指定する表ではありません。</p></section>
+<section><h3>「名簿」の4行目から、1人につき1行ずつ書く</h3>
+<p>1〜3行目はそのまま残します。<b>ID・氏名・新組の見出しは必須</b>です。初めて編成するときは「新組」の中身を空けます。</p>
+<div class="sheet"><table><tr><th>行</th><th>ID</th><th>氏名</th><th>性別</th><th>元組</th><th>新組</th></tr><tr><td>4</td><td>101</td><td>見本 あおい</td><td>女</td><td>1</td><td></td></tr><tr><td>5</td><td>201</td><td>見本 はる</td><td>男</td><td>2</td><td></td></tr></table></div>
+<p>上は架空の記入例です。IDは学年で重ならない番号にします。各組の出席番号が同じ場合は、上のように組ごとに百の位を変える方法があります。性別は「男」「女」、元組は設定のB列と同じ表記にします。</p></section>
+<section><h3>評価や配慮の欄を埋める</h3>
+<table><tr><th>列の名前</th><th>入力する値</th></tr>
+<tr><td>学力・運動・リーダー</td><td>各列に1〜5。数字が大きいほど高い評価です。学年で基準をそろえます。</td></tr>
+<tr><td>不登校・保護者・学力不振・行動・友達関係</td><td>各列に、空欄または0＝なし、1＝気になる、2＝最優先。例として行動面だけを最優先にする場合は「行動」に2を入力します。</td></tr>
+<tr><td>特支</td><td>1＝知的障害学級、2＝自閉症・情緒障害学級。学級の種類を示します。</td></tr>
+<tr><td>健康</td><td>1＝アレルギー、2＝既往症。配慮の強さを示す数字ではありません。</td></tr>
+<tr><td>ピアノ</td><td>1＝弾ける、2＝伴奏できる。</td></tr>
+<tr><td>ロック</td><td>最初は空欄。列がない場合は名簿への保存時に作られます。</td></tr></table></section>
+<section><h3>必要な組み合わせを別シートに書く</h3>
+<p>各シートの<b>2行目から</b>、名簿と同じIDを1セルに1つずつ入力します。以下はそれぞれ独立した例です。</p>
+<table><tr><th>シート</th><th>A列</th><th>B列</th><th>C列</th><th>意味</th></tr>
+<tr><td>NG</td><td>101</td><td>201</td><td>任意メモ</td><td>101と201を離す</td></tr>
+<tr><td>ペア</td><td>101</td><td>201</td><td>302</td><td>3人全員を同じ組にする</td></tr>
+<tr><td>同組希望</td><td>101</td><td>201</td><td>302</td><td>101が201か302の少なくとも1人と同じ組を希望</td></tr></table></section>
+<footer><strong>入力後の確認</strong>　シート上部の「📖 学級編成」→「初期設定（不足シートを作成）」で、読み込んだ組数と人数を実際の数と照合します。違うときはIDの空欄・重複や入力開始行を確認してください。</footer>
+<div class="links"><a href="#top">先頭へ</a><a href="#use">② 操作の仕方へ →</a></div></article>
+<article id="use"><h2>② 操作の仕方</h2>
+<p>初回は、案を作ってからカードを1枚動かし、「↶」で戻すところまで試してみましょう。名簿に書き込む操作は最後に行います。</p>
+<section><h3>アプリを開いて人数を確かめる</h3>
+<p>担当者から受け取ったWebアプリのURLを開きます。組名と人数を確かめ、警告があれば該当シートを直して再読み込みします。すでに配置があり、あとで見比べたいときは、先に<b>「案を履歴に残す」</b>で「原案」などの名前を付けます。</p></section>
+<section><h3>左の「自動編成」で重視することを1つ選ぶ</h3>
+<p>組が決まっている子は先にその組へ移し、カードを右クリックして固定します。伴奏者を各組に分けたいときは「ピアノを考慮する」にチェックを入れます。</p>
+<table><tr><th>押すボタン</th><th>どんなときに使う？</th></tr>
+<tr><td>配慮を重視</td><td>各組の配慮点の合計を近づけたいとき。支援の内容はカードでも確認します。</td></tr>
+<tr><td>学力を重視</td><td>組ごとの学力の偏りを小さくしたいとき。</td></tr>
+<tr><td>リーダーを重視</td><td>リーダーの評価が高い子が一つの組に集中するのを避けたいとき。</td></tr></table>
+<p>特に気になる項目があれば、編成前に「配慮する項目を選ぶ」で順位を付けます。例えば「行動」を1位にすると、行動欄が1か2の子の人数差を優先して比べます。順位を変えた後は、もう一度自動編成を実行します。</p></section>
+<section><h3>カードを動かして案を調整する</h3>
+<p>左の検索欄で氏名かIDを探し、カードを押すと詳細が見られます。カードの色帯に出ていない配慮事項も確認しましょう。</p>
+<table><tr><th>やりたいこと</th><th>操作</th></tr>
+<tr><td>1人を移動</td><td>カードを押したまま別の組へ動かし、<b>何もない場所</b>で放します。</td></tr>
+<tr><td>2人を交換</td><td>移動先の<b>相手のカードの上</b>で放します。タッチ画面では少し押してから動かします。</td></tr>
+<tr><td>固定・解除</td><td>右クリック、または動かさずに約1秒長押し。もう一度同じ操作で解除します。</td></tr>
+<tr><td>元に戻す</td><td>上部の「↶」で1手戻り、「↷」でやり直します。</td></tr></table>
+<p>迷ったら「交換候補を探す」で候補を確認し、「移動・交換を試す」で変更後の様子を確かめます。「固定以外を未配置に」を押すと、固定していない子全員の組が外れます。</p></section>
+<section><h3>「配置を確認」と「レポート」で見直す</h3>
+<p>「配置を確認」で未配置の子、NG、ペア、同組希望を確認します。「照合不可」なら名簿と条件シートのID、未配置の有無を見直します。「レポート」で人数・男女・評価の偏りを比べ、手直ししたら再度確認します。</p></section>
+<section><h3>検討中の案を残すか、名簿を更新するか選ぶ</h3>
+<p><b>検討中なら「案を履歴に残す」</b>で「第1案」などの名前を付けます。履歴シートが増え、名簿は変わりません。「案の比較・最終確認」で同じ条件の履歴を選び、「比較に追加」で見比べられます。</p>
+<aside><strong>名簿を更新するときだけ</strong> 「名簿に保存」を押します。組と固定の変更を確認し、「この内容で保存する」で確定します。未配置の子の「新組」は空欄になります。迷ったら「キャンセル」で戻れます。</aside>
+<p>保存後は名簿の「新組」と「ロック」を確認します。画面の「↶」では保存済みの名簿は戻りません。</p></section>
+<footer><strong>会議で使うとき</strong>　投影前に「匿名モード」で氏名をIDに替え、見える情報を確認します。共用端末では氏名が残る「この端末に追加」を使わず、案名や協議メモにも個人名を入れません。</footer>
+<div class="links"><a href="#list">← ① 名簿の記入方法へ</a><a href="#top">先頭へ</a></div></article></main></html>
