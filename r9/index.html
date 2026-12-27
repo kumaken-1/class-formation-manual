@@ -1,0 +1,388 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R9新入生学級編成 ver.2.0｜使い方</title><style>
+*{box-sizing:border-box}body{background:#eef3f7;color:#233749;margin:0;font-family:"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}main{max-width:1040px;margin:22px auto 42px;padding:0 20px}.guide-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #d0dde7;margin-bottom:12px;padding:12px 0}.guide-head h1{font-size:20px;color:#174e7a;margin:0}.guide-head button{font:inherit;font-size:13px;font-weight:bold;border:1px solid #1c5b89;border-radius:5px;padding:7px 12px;background:#205c8d;color:white;cursor:pointer}.guide-head button:focus-visible{outline:3px solid #3478a7;outline-offset:2px}
+.r9guide{--mg-ink:#233749;--mg-blue:#17568a;--mg-line:#d8e2eb;--mg-bg:#f3f7fa;color:var(--mg-ink);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:14px;line-height:1.75;max-width:100%;text-align:left}
+.r9guide *{box-sizing:border-box}
+.r9guide h2,.r9guide h3,.r9guide h4{line-height:1.45;color:#174e7a}
+.r9guide h2{font-size:clamp(19px,2.5vw,26px);margin:4px 0 10px;letter-spacing:.01em}
+.r9guide h3{font-size:17px;margin:0 0 9px}
+.r9guide h4{font-size:15px;margin:20px 0 7px;border-left:3px solid #4382ae;padding-left:9px}
+.r9guide p{margin:8px 0;color:var(--mg-ink);font-size:inherit;line-height:inherit}
+.r9guide strong{color:#164b78}
+.r9guide ul,.r9guide ol{padding-left:1.55em;margin:8px 0 12px}
+.r9guide li{margin:5px 0;padding-left:.15em;line-height:1.75}
+.r9guide code{font-size:.95em;color:#174e7a;background:#edf3f8;border-radius:3px;padding:1px 4px;overflow-wrap:anywhere}
+.r9guide .mg-kicker{font-size:12px;font-weight:700;color:#416785;letter-spacing:.035em}
+.r9guide .mg-intro{padding:15px 17px;border-bottom:2px solid #245e91;margin-bottom:13px;background:#f3f7fb;border-radius:8px 8px 0 0}
+.r9guide .mg-edition{background:#fff;border:1px solid var(--mg-line);border-radius:5px;padding:8px 12px;margin-top:12px;font-size:13px}
+.r9guide .mg-start{padding:15px;background:#eff7f5;border:1px solid #c3ddd4;border-radius:7px;margin:0 0 18px}
+.r9guide .mg-start h3{color:#145e4c}
+.r9guide .mg-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.r9guide .mg-flow>div{display:flex;min-width:0;flex-direction:column;padding:10px 8px;background:#fff;border:1px solid #c9e0d7;border-radius:5px;line-height:1.5}
+.r9guide .mg-step{font-size:11px;color:#15745a;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.r9guide .mg-flow b{color:#254e44;font-size:14px}
+.r9guide .mg-flow small{font-size:11.5px;margin-top:4px;color:#485b5a}
+.r9guide .mg-index-label{font-size:13px;color:#41586b;margin:14px 0 6px}
+.r9guide .mg-part{font-weight:bold;font-size:13px;color:#3d6282;letter-spacing:.035em;margin:19px 0 8px;padding-bottom:5px;border-bottom:1px solid #d1dee8}
+.r9guide details.mg-chapter{border:1px solid var(--mg-line);margin:0 0 8px;border-radius:7px;background:#fff;overflow:hidden}
+.r9guide .mg-chapter>summary{position:relative;display:flex;align-items:center;gap:11px;cursor:pointer;list-style:none;padding:11px 38px 11px 12px;background:#f5f8fb;color:var(--mg-ink);line-height:1.45}
+.r9guide .mg-chapter>summary::-webkit-details-marker{display:none}
+.r9guide .mg-chapter>summary:after{content:"＋";font-size:19px;font-weight:600;color:#2e648c;position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.r9guide .mg-chapter[open]>summary:after{content:"−"}
+.r9guide .mg-chapter[open]>summary{background:#e8f1f9;border-bottom:1px solid var(--mg-line)}
+.r9guide .mg-chapter>summary:hover{background:#e5edf6}
+.r9guide .mg-chapter>summary:focus-visible{outline:3px solid #376e9e;outline-offset:-3px}
+.r9guide .mg-num{display:grid;place-items:center;font-size:15px;font-weight:700;min-width:29px;height:29px;padding:0 3px;border-radius:5px;background:#245e91;color:#fff;flex:0 0 auto}
+.r9guide .mg-num.mg-appendix{background:#526a7b}
+.r9guide .mg-chapter>summary b{display:block;font-size:15px;color:#163f63}
+.r9guide .mg-chapter>summary small{display:block;font-size:12px;color:#51697b;font-weight:400;margin:3px 0 0}
+.r9guide .mg-content{padding:8px 17px 17px}
+.r9guide .mg-content h4:first-child{margin-top:11px}
+.r9guide .mg-table{width:100%;overflow-x:auto;margin:10px 0}
+.r9guide .mg-table table{border-collapse:collapse;width:100%;table-layout:auto;font-size:13px;line-height:1.6;color:var(--mg-ink)}
+.r9guide .mg-table th,.r9guide .mg-table td{text-align:left;vertical-align:top;padding:7px 9px;border:1px solid #d7e1e9}
+.r9guide .mg-table th{font-weight:700;background:#eaf1f7;color:#214c6e}
+.r9guide .mg-table td:first-child{font-weight:600;color:#224d70}
+.r9guide .mg-table tr:nth-child(even) td{background:#f9fbfd}
+.r9guide .mg-note{border-left:4px solid #b98020;background:#fff8e8;padding:10px 13px;margin:12px 0;font-size:13px}
+.r9guide .mg-note b{color:#73520d}
+.r9guide .mg-screen{background:#edf3f8;border:1px solid #c7d9e7;border-radius:6px;padding:7px;margin:10px 0}
+.r9guide .mg-screen-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:7px;background:#fff;border:1px solid var(--mg-line);font-size:11px}
+.r9guide .mg-screen-top b{font-size:12px;flex:1;white-space:nowrap}
+.r9guide .mg-chip{display:inline-block;padding:4px 7px;border-radius:4px;font-size:10.5px;font-weight:700;color:#fff;line-height:1.45}
+.r9guide .mg-green{background:#127849}.r9guide .mg-red{background:#c32132}.r9guide .mg-purple{background:#67429b}.r9guide .mg-blue{background:#176bc4}
+.r9guide .mg-screen-main{margin-top:6px;display:grid;grid-template-columns:minmax(112px,1fr) minmax(145px,2fr) minmax(90px,.8fr);gap:5px}
+.r9guide .mg-screen-main>div{min-width:0;background:white;border:1px solid var(--mg-line);padding:8px 6px;border-radius:3px}
+.r9guide .mg-screen-side{display:flex;flex-direction:column;gap:5px;font-size:10.5px;line-height:1.35}
+.r9guide .mg-screen-side>b,.r9guide .mg-screen-center>b{color:#1b527a;font-size:12px}
+.r9guide .mg-screen-center{font-size:11px;display:flex;flex-direction:column;gap:5px}
+.r9guide .mg-demo-bars{height:15px;display:flex;align-items:center;gap:5px}
+.r9guide .mg-demo-bars i{width:30%;height:6px;background:#82b4d9;border-radius:3px}
+.r9guide .mg-demo-bars i:nth-child(2){background:#a5bfdf;width:27%}
+.r9guide .mg-screen-classes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.r9guide .mg-screen-classes>div{padding:4px 2px;border:1px solid #cfdce6;text-align:center}
+.r9guide .mg-screen-classes i{display:block;height:13px;background:#d4e9fe;margin:4px 1px;border-radius:2px}
+.r9guide .mg-screen-classes i:nth-child(3){background:#f4dfe8}
+.r9guide .mg-card-example{display:flex;align-items:center;gap:14px;padding:8px 10px;background:#f5f8fb;border-radius:6px;border:1px solid var(--mg-line);margin:10px 0}
+.r9guide .mg-child{background:#dceeff;border:1px solid #91adca;border-left:4px solid #c84040;border-radius:4px;padding:7px 9px;min-width:145px;color:#263e59;flex-shrink:0;line-height:1.45}
+.r9guide .mg-child>div:first-child{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:10px;color:#396084}
+.r9guide .mg-child b{display:block;font-size:15px;margin:3px 0;color:#213c58}
+.r9guide .mg-child>small,.r9guide .mg-card-numbers{font-size:11px}
+.r9guide .mg-chain{font-weight:bold;color:#c72535}
+.r9guide .mg-rel-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+.r9guide .mg-checklist{list-style-type:disc}
+@media(max-width:650px){
+ .r9guide{font-size:13px}.r9guide .mg-intro,.r9guide .mg-start{padding:10px}.r9guide .mg-content{padding:8px 10px 12px}
+ .r9guide .mg-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.r9guide .mg-rel-grid{grid-template-columns:1fr}
+ .r9guide .mg-screen-main{grid-template-columns:minmax(78px,1fr) minmax(115px,1.5fr) minmax(71px,.8fr);gap:3px}.r9guide .mg-screen-main>div{padding:5px 3px}
+ .r9guide .mg-screen-side,.r9guide .mg-chip{font-size:9px}.r9guide .mg-screen-side>b,.r9guide .mg-screen-center>b{font-size:10px}
+ .r9guide .mg-screen-top{font-size:10px}.r9guide .mg-card-example{flex-wrap:wrap}
+ .r9guide .mg-table td,.r9guide .mg-table th{padding:5px 6px}.r9guide .mg-chapter>summary small{font-size:11px}
+}
+
+@media print{@page{size:A4;margin:14mm}body{background:#fff}main{margin:0;padding:0;max-width:none}.guide-head button{display:none}.r9guide{font-size:10.5pt;line-height:1.6}.r9guide .mg-flow small{font-size:9pt}.r9guide .mg-chapter>summary:after{display:none}.r9guide .mg-chapter>summary,.r9guide h4{break-after:avoid}.r9guide details.mg-chapter{overflow:visible}.r9guide tr,.r9guide li,.r9guide .mg-note,.r9guide .mg-screen,.r9guide .mg-card-example{break-inside:avoid}.r9guide .mg-table{overflow:visible}.r9guide .mg-table table{font-size:9.5pt}.r9guide .mg-part{break-after:avoid}.r9guide .mg-num,.r9guide .mg-chip,.r9guide .mg-child{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main><header class="guide-head"><h1>新入生学級編成｜使い方</h1><button type="button" onclick="window.print()">印刷・PDF保存</button></header>
+<div class="r9guide">
+ <div class="mg-intro">
+  <span class="mg-kicker">令和９年度 新入生学級編成　ver.2.0</span>
+  <h2>来入児名簿から、学級編成案をつくる</h2>
+  <p>出身園から寄せられた希望、子ども同士の関係、人数や配慮事項をもとに案を作成し、先生方で見比べて調整するアプリです。<strong>アプリは編成案を提案し、最終的な学級編成は教職員が判断します。</strong></p>
+  <div class="mg-edition"><b>校内利用のGAS版</b>　共有されたGoogleスプレッドシートと接続して使います。名簿がまだ用意されていない先生は第１章「名簿を作る・人数を確認する」を確認してください。</div><div class="mg-edition"><b>試用版（練習用80名）</b>　架空の名簿で操作を試すことができます。Googleスプレッドシートに接続しません。最後の「試用版で何を練習するとよい？」もご覧ください。</div>
+ </div>
+ <div class="mg-part">名簿を担当する先生へ</div>
+<details class="mg-chapter" open><summary><span class="mg-num">1</span><span><b>名簿を作る・人数を確認する</b><small>名簿作成ガイドを開く → 入力する → 元の名簿と照合する</small></span></summary>
+<div class="mg-content">
+<p><b>名簿ができている方へ</b>　担当者から届いたアプリのURLを開き、第２章で学級名と児童数を確認します。試用版では架空の80名で始められます。</p>
+<h4>① 名簿作成ガイドを開く</h4>
+<p>学校のGoogleスプレッドシートを開き、上部の「名簿作成ガイド」→「入力の手引きを開く」を選びます。右側に手引きを表示したまま入力できます。</p>
+<p>入力用のシートがまだない場合は、同じメニューの「入力用シートを準備する」を選びます。メニュー自体が見当たらない場合は、シートを開き直し、下の「初めての導入・更新」を確認してください。</p>
+<h4>② ５枚のシートに入力する</h4>
+<ol><li><b>設定</b>　B2に学級名を「A,B,C」のように半角カンマで区切って入力します。「組」は付けません。</li>
+<li><b>出身園</b>　B列に園名を１園ずつ登録します。園の希望はG列、学校の方針はE列です。</li>
+<li><b>名簿</b>　２行目から１人１行で、A列に重複しないID、B列に氏名、C列にふりがな、D列に性別、E列に登録した園名を入力します。初回はF列の新クラスを空けます。G〜Q列の未確認項目は空欄のままにします。</li>
+<li><b>NG・ペア</b>　別の組にする２人は「NG」、全員同じ組にする２〜５人は「ペア」にIDを入力します。園が違う場合も指定できます。指定がない場合は見出しだけ残します。</li></ol>
+<h4>③ 元の名簿と人数を照合する</h4>
+<p>「名簿作成ガイド」→「入力を確認する」を選び、児童数・園数・学級数を元の資料と照合します。指摘があれば該当する行を直し、もう一度確認します。</p>
+<p>例えば、元の名簿が80名で画面が79名なら、園ごとに人数を比べ、差のある園の氏名とIDを確認します。人数が合っていても、同じ児童の二重登録と別の児童の入力漏れが重なる場合があります。最後に氏名も照合します。</p>
+<p>アプリをすでに開いている場合は、作業中の案を保存してから開き直します。園別の人数を確かめてから編成に進みます。</p>
+</div></details>
+<details class="mg-chapter">
+ <summary><span class="mg-num mg-appendix">A</span><span><b>名簿のどの列に、何を入力する？</b><small>５枚のシート・列と入力例・未確認の扱い</small></span></summary>
+ <div class="mg-content">
+  <p>学校で使う名簿はGoogleスプレッドシートを用います。新規作成時は Apps Script の関数 <code>setup</code> を実行すると５枚のシートが作られます。見出しは１行目、入力は２行目からです（設定は所定の項目を使用します）。練習用80名は別の空ファイルで <code>setupDemo</code> を実行します。</p>
+  <div class="mg-table"><table><thead><tr><th>シート名</th><th>入力するもの</th></tr></thead><tbody>
+   <tr><td>設定</td><td>クラス名・園規模の区分</td></tr>
+   <tr><td>出身園</td><td>名簿にある出身園の登録と園からの希望・学校方針</td></tr>
+   <tr><td>名簿</td><td>児童一人ひとりの情報。途中の空行は作らない。</td></tr>
+   <tr><td>NG</td><td>別組にしたい２人の組み合わせ。指定しない場合は見出しだけ。</td></tr>
+   <tr><td>ペア</td><td>必ず同組にしたい２〜５人の組み合わせ。指定しない場合は見出しだけ。</td></tr>
+  </tbody></table></div>
+  <h4>設定・出身園シート</h4>
+  <p>「設定」B2のクラス名は半角カンマで区切ります。例 <code>A,B,C</code> または <code>1,2,3</code>。「組」は付けません。学級数はクラス名の数に応じて決まります。大規模園・中規模園の閾値は標準で20人・５人です。</p>
+  <div class="mg-table"><table><thead><tr><th>出身園の列</th><th>書き方</th></tr></thead><tbody>
+   <tr><td>A 園コード</td><td>管理上の園コード（例 K01）。名簿との照合は園名を使用します。</td></tr>
+   <tr><td>B 園名</td><td>名簿の出身園と同じ表記にします。重複登録しません。</td></tr>
+   <tr><td>C 人数・D 規模</td><td>管理用です。画面で使う人数は名簿から集計します。</td></tr>
+   <tr><td>E 分散方針</td><td>学校の方針。「均等分散」「まとめる」「単独配置を避ける」「全員別々」「自由」「未決定」のいずれか。</td></tr>
+   <tr><td>F 備考</td><td>確認事項や理由（任意）。</td></tr>
+   <tr><td>G 園からの希望</td><td>「均等分散」「まとめる」「単独配置を避ける」「全員別々」「希望なし」「未確認」。空欄は未確認。</td></tr>
+   <tr><td>H 優先度</td><td>0＝自由、1＝低、3＝中、9＝高、27＝必須。空欄時は「まとめる」27、「自由」「未決定」0、その他9。</td></tr>
+  </tbody></table></div>
+  <h4>名簿の17列</h4>
+  <p>A・B・D・E列は必須です。C列は五十音順に使います。F列は初回空欄、G〜Q列の未確認は空欄です。列順と見出しは変更しないでください。情報の未確認は空欄にし、数値は半角数字で入力します。健康・特別支援の数字は種類を表し、配慮の重さを意味しません。</p>
+  <div class="mg-table"><table><thead><tr><th>列</th><th>項目</th><th>入力内容・値</th></tr></thead><tbody>
+   <tr><td>A</td><td>ID</td><td>学年で重複しない半角英数字、ハイフン、下線。年度をまたいで再利用しない。</td></tr>
+   <tr><td>B</td><td>氏名</td><td>児童の姓名。</td></tr>
+   <tr><td>C</td><td>ふりがな</td><td>氏名の読み。「五十音」の並べ替えに使用。</td></tr>
+   <tr><td>D</td><td>性別</td><td>男・女（現行の名簿の区分）。</td></tr>
+   <tr><td>E</td><td>出身園</td><td>出身園シートB列の園名と一致させる。</td></tr>
+   <tr><td>F</td><td>新クラス</td><td>初回は空欄。名簿への保存時に更新。設定したクラス名のみ。</td></tr>
+   <tr><td>G</td><td>知能検査値</td><td>把握した整数値（1〜999）、未確認は空欄。</td></tr>
+   <tr><td>H</td><td>特別支援</td><td>0 なし・1 知的・2 自閉症／情緒障害。</td></tr>
+   <tr><td>I</td><td>行動</td><td>0 なし・1 注意／配慮・2 重点配慮。</td></tr>
+   <tr><td>J</td><td>保護者</td><td>0 なし・1 配慮・2 重点連携。</td></tr>
+   <tr><td>K</td><td>言語</td><td>0 なし・1 支援あり。</td></tr>
+   <tr><td>L</td><td>家庭</td><td>0 なし・1 配慮・2 重点配慮。</td></tr>
+   <tr><td>M</td><td>健康</td><td>0 なし・1 アレルギー・2 既往症。</td></tr>
+   <tr><td>N</td><td>身長</td><td>1 小・2 中・3 大。</td></tr>
+   <tr><td>O</td><td>運動</td><td>1 苦手・2 普通・3 得意。</td></tr>
+   <tr><td>P</td><td>リーダー性</td><td>0 なし・1 あり。</td></tr>
+   <tr><td>Q</td><td>申し送り</td><td>0 なし・1 あり。</td></tr>
+  </tbody></table></div>
+  <h4>NG・ペアシートを入力する</h4>
+  <p>シートではIDを１セルに１つずつ分けます。アプリ画面で試す場合のみ、カンマで区切ります。各シート１行目は見出し、２行目から入力します。IDは名簿A列と一致させます。園をまたぐ指定にも対応しています。理由は任意です。</p>
+  <div class="mg-rel-grid">
+   <div><b>NG（別組の２人）</b><div class="mg-table"><table><thead><tr><th>ID1</th><th>ID2</th><th>理由</th></tr></thead><tbody><tr><td>74</td><td>78</td><td>別組希望</td></tr></tbody></table></div></div>
+   <div><b>ペア（同組の２〜５人）</b><div class="mg-table"><table><thead><tr><th>ID1</th><th>ID2</th><th>ID3</th><th>ID4</th><th>ID5</th><th>理由</th></tr></thead><tbody><tr><td>12</td><td>14</td><td>16</td><td></td><td></td><td>同組希望</td></tr></tbody></table></div></div>
+  </div>
+  <p>画面にある「同じ園の子と一緒にする子」、編成の優先順位は試行用の設定です。現行シートに保存する専用欄はありません。画面で試したNG・ペア・園の方針を継続して利用する場合は、担当者が元のシートへ反映してください。</p>
+ </div>
+</details>
+<details class="mg-chapter">
+ <summary><span class="mg-num mg-appendix">B</span><span><b>初めての導入・更新　メニューがないとき</b><small>初期設定・練習用80名・デプロイ・アクセス権限・更新</small></span></summary>
+ <div class="mg-content">
+  <h4>最初の導入</h4>
+  <ol>
+   <li>検証用の空のGoogleスプレッドシートを作成します。メニューから「拡張機能」→「Apps Script」を開きます。</li>
+   <li>配布ZIP内の <code>gas/Code.gs</code> の内容を貼り付けます。HTMLファイルを「Index」という名前で新規作成し、<code>gas/Index.html</code> の内容を貼り付け、保存します。スプレッドシートを開き直すと、上部に「名簿作成ガイド」が表示されます。</li>
+   <li>シートの「名簿作成ガイド」→「入力用シートを準備する」を選びます。Apps Script で <code>setup</code> を実行しても同じです。５枚のシートが作られ、接続先が登録されます。別の空ファイルで練習する場合は <code>setupDemo</code> を実行し、確認画面で練習用80名の登録を選びます。</li>
+   <li>必要な入力を行い、シートの見出し・入力値・IDを確認します。</li>
+   <li>「デプロイ」→「新しいデプロイ」で種類を「ウェブアプリ」にし、まず担当者だけがアクセスできる範囲で動作確認します。校内利用時は「ウェブアプリにアクセスしているユーザー」として実行し、スプレッドシートの編集権限を必要な担当者に限定します。</li>
+   <li>表示されたウェブアプリのURLを開き、編成・調整・履歴・名簿保存・文書出力を練習用の名簿で確認します。</li>
+  </ol>
+  <div class="mg-note"><b>実名簿の保護。</b> 練習用のセットアップを実名簿に対して行わないでください。アクセスできるユーザーに全員（匿名を含む）を選ばないでください。URLやシート、作成したGoogleドキュメントの共有範囲を、校内の担当者に限定してください。</div>
+  <h4>すでに利用している場合の更新</h4>
+  <p>今回は <code>Code.gs</code> と <code>Index.html</code> の両方を差し替えて保存し、スプレッドシートを開き直します。設定済みの名簿を作り直す必要はありません。保存後、「デプロイを管理」から既存のウェブアプリを新しいバージョンに切り替えます。古い版から更新する場合は、同梱の「導入と確認.txt」に従い両ファイルをそろえ、コピー上で確認してください。</p>
+  <p>履歴シートの「名簿照合」は保存時と現在の児童のID・氏名・園を照合します。編成案履歴のD列はこの用途です。旧版の履歴では照合できないため、年度ごとに別ファイルで運用してください。</p>
+ </div>
+</details>
+<div class="mg-start">
+  <h3>名簿ができたら　編成案を作る手順</h3>
+  <div class="mg-flow">
+   <div><span class="mg-step">01</span><b>名簿・条件を確認</b><small>名簿、園の希望、同組・別組</small></div>
+   <div><span class="mg-step">02</span><b>自動編成する</b><small>青いボタンで案を作る</small></div>
+   <div><span class="mg-step">03</span><b>案を選ぶ・調整</b><small>人数、顔ぶれ、配慮を確認</small></div>
+   <div><span class="mg-step">04</span><b>保存して協議</b><small>案を残し、会議資料を出す</small></div>
+  </div>
+  <p>最初は優先順位を変えなくても大丈夫です。名簿と園の条件を確認して「自動編成する」を押し、提案された案を開いてみましょう。<strong>案を開くだけでは元のスプレッドシートの名簿は変わりません。</strong></p>
+ </div>
+ <p class="mg-index-label">知りたいことを開いてください。章の見出しを押すと説明が開きます。</p>
+ <div class="mg-part">編成を担当する先生へ</div>
+
+ <details class="mg-chapter">
+  <summary><span class="mg-num">2</span><span><b>アプリを開いたら何を確認する？</b><small>名簿を開く・情報が不足していないかを見る・画面の見方</small></span></summary>
+  <div class="mg-content">
+   <h4>名簿を確認する</h4>
+   <ol><li>左上の緑の「ガイド」を開き、①「名簿を確認」を押します。</li>
+    <li>児童数、学級数、氏名、出身園、性別を確かめます。「出身園で絞る」で園ごとの名簿も確認できます。</li>
+    <li>下部の入力状況で、情報が不足している項目と園を確かめます。未確認の情報は空欄のまま扱います。配慮事項の「０」は確認した結果「該当なし」を意味します。</li>
+   </ol>
+   <p>GAS版の名簿は画面では確認のみです。氏名や出身園、配慮などの訂正は元のスプレッドシートで行い、アプリを再読み込みします。担当者が変更する前に、必要な配置を履歴に残してください。 試用版の「名簿を確認」では、練習用データの一部の数値も変えられます。実際の学校名簿は入力しないでください。</p>
+   <h4>画面のどこを使う？</h4>
+   <div class="mg-screen" aria-label="アプリの画面構成（模式図）">
+    <div class="mg-screen-top"><span class="mg-chip mg-green">◀ ガイド</span><b>新入生 学級編成</b><span>使い方　提案資料　印刷</span><span class="mg-chip mg-green">保存 ▶</span></div>
+    <div class="mg-screen-main">
+     <div class="mg-screen-side"><b>左　操作ガイド</b><span>① 名簿・条件</span><span class="mg-chip mg-red">園の希望・組み合わせ</span><span class="mg-chip mg-purple">編成の優先順位</span><span class="mg-chip mg-blue">自動編成する</span><span>③ 調整　④ 会議資料</span></div>
+     <div class="mg-screen-center"><b>中央　編成・比較</b><div>園別 ／ 学級別　並べ替え</div><div class="mg-demo-bars"><i></i><i></i><i></i></div><div class="mg-screen-classes"><div><b>A組</b><i></i><i></i></div><div><b>B組</b><i></i><i></i></div><div><b>C組</b><i></i><i></i></div></div><small>インジケーター（グラフ）と児童カード</small></div>
+     <div class="mg-screen-side"><b>右　保存</b><span>案を履歴に残す</span><span>保存した案</span><span>今と比べる</span><span>配置を開く</span></div>
+    </div>
+   </div>
+   <p>左右の緑のボタンでガイド・保存欄をそれぞれ開閉できます。両方を閉じると編成画面が広がります。上部の「インジケーターを隠す」でグラフも閉じられます。開閉では配置は変わりません。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">3</span><span><b>園の希望や子ども同士の関係をどう反映する？</b><small>園別の方針・必須と希望・NG・同組・同園児と一緒に</small></span></summary>
+  <div class="mg-content">
+   <p>左の赤い「園の希望・組み合わせ」を開きます。<strong>園からの希望は情報、学校の方針は編成で使う条件</strong>です。希望を入力・変更しても、学校の方針は自動では変わりません。</p>
+   <h4>園ごとに方針を選ぶ</h4>
+   <div class="mg-table"><table><thead><tr><th>学校の方針</th><th>使う場面</th></tr></thead><tbody>
+   <tr><td>なるべく均等に分ける</td><td>各組に同じ園の子がいるよう、人数の偏りを小さくしたい。</td></tr>
+   <tr><td>全員を同じ学級にする</td><td>園の子をまとめて入れたい。</td></tr>
+   <tr><td>同じ園の子を１人にしない</td><td>同園児が１人だけの学級を避けたい。例えば４人を２人ずつに分けることもできます。</td></tr>
+   <tr><td>全員別々</td><td>３人を３学級の別々の組にしたい。人数が学級数を超えると全員を分けられません。</td></tr>
+   <tr><td>指定なし／未決定</td><td>園の分け方を指定しない／学校として方針がまだ決まっていない。未決定は確認事項に残ります。</td></tr>
+   </tbody></table></div>
+   <p><strong>優先度</strong>の「必須」は必ず守る条件です。「低・中・高」は、守れる案を優先しながら他の条件も考えます。「自由」は園の方針を採点に使いません。園の希望を必ず守るかどうかは学校で決めてください。</p>
+   <h4>特定の児童を同じ組・別の組にしたいとき</h4>
+   <div class="mg-table"><table><thead><tr><th>指定</th><th>入力例・意味</th></tr></thead><tbody>
+    <tr><td>別の学級にする２人（NG）</td><td><code>74,78</code>　この２人を別組にします。園が違っていても指定できます。１行に２人ずつ。</td></tr>
+    <tr><td>必ず同じ学級にする２〜５人（ペア）</td><td><code>12,14,16</code>　３人全員を同組にします。複数行に同じ児童がいれば、そのグループもつながります。</td></tr>
+    <tr><td>同じ園の子と一緒にする子</td><td><code>74</code>　74番の児童が同園児の誰か１人以上と同じ組になるようにします。相手は指定しません。</td></tr>
+   </tbody></table></div>
+   <p>番号は名簿のIDです。同組とNGを重ねたり、固定先と矛盾したりすると編成できない場合があります。例えば「12,14」「14,16」の同組指定と「12,16」のNGは両立しません。</p>
+   <p>変更したら「園の希望・組み合わせを反映」を押します。配置はそのままです。案を作り直すには青い「自動編成する」を押します。</p>
+   <div class="mg-note"><b>画面で試した条件は名簿に保存されません。</b> GAS版では再読み込みすると元のシートの条件に戻ります。継続して使いたい園方針・NG・ペアは担当者がシートにも反映します。</div><p>試用版では「端末内に保存」で練習中の条件を残せます。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">4</span><span><b>何を重視して編成する？</b><small>編成の優先順位・４つの設定例・最優先と必須の違い</small></span></summary>
+  <div class="mg-content">
+   <p>左の紫の「編成の優先順位」を開きます。学級ごとの人数をできるだけそろえたい項目の優先順位を高くします。初期設定のままでも編成できます。</p>
+   <div class="mg-table"><table><thead><tr><th>ボタン</th><th>重点を置く観点</th></tr></thead><tbody>
+   <tr><td>総合バランス</td><td>初期の優先順位に戻す。</td></tr>
+   <tr><td>生活・支援</td><td>特別支援、行動を重視し、言語・健康にも配慮。</td></tr>
+   <tr><td>家庭との連携</td><td>保護者との連携、家庭を重視。</td></tr>
+   <tr><td>集団形成</td><td>リーダー性を重視。</td></tr>
+   </tbody></table></div>
+   <p>ボタンを押すと項目ごとの「対象外・低・中・高・最優先」の設定がまとめて変わります。各項目を個別に変更することもできます。</p>
+   <div class="mg-note"><b>最優先でも、必ず守る条件にはなりません。</b> NG、同組、固定、必須とした園の方針などを守った上で、偏りが小さい案を探すための設定です。「対象外」はその項目の人数をそろえるための重みを外します。知能検査値は別の調整で使い、申し送りは採点に用いません。</div>
+   <p>例えば、複数の組に行動への重点配慮が必要な児童を分けたいときは、行動を高くします。「優先順位を反映」を押しても配置や園の設定は変わりません。自動編成を再実行して、どんな案になるかを確かめます。画面で変更した優先順位はGAS版では再読み込みで初期状態に戻ります。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">5</span><span><b>自動編成して、どの案を選ぶ？</b><small>３通りの考え方・案の違い・結果が１案のとき・検査値</small></span></summary>
+  <div class="mg-content">
+   <ol><li>すでに組が決まっている児童は、その組に置いて右クリックで固定しておきます。今の案を残したいときは右の保存欄から履歴に残します。</li>
+   <li>青い「自動編成する」を押します。計算中は待ちます。中止したい場合は「計算を中止する」。案を選ぶまでは現在の配置を維持します。</li>
+   <li>表示された案の人数・配慮・園の状況を比べます。複数案では「案によって学級が変わる子を見る」「人数の違いをすべて見る」を開けます。</li>
+   <li>採用したい案の表の下にある「学級ごとに表示する」ボタンを押します。カードが学級別に並び、手動調整できます。</li></ol>
+   <h4>何を考えて案を作るのか</h4>
+   <p>学級人数の差は１人以内とし、固定や同組・別組、園の必須条件を守れる配置を探します。その上で、園方針、男女や身長、指定された項目などの偏りを考え、次の３通りを試します。</p>
+   <div class="mg-table"><table><thead><tr><th>案を作る考え方</th><th>どんな違いに注目するか</th></tr></thead><tbody>
+    <tr><td>項目ごとの人数をそろえる</td><td>行動、言語、健康、運動、リーダー性などの観点ごとの人数。</td></tr>
+    <tr><td>特に配慮が必要な項目の集中を防ぐ</td><td>行動・保護者・家庭で重点と確認された児童の集中。</td></tr>
+    <tr><td>両方を考える</td><td>両方の観点で大きな偏りが残りにくい配置。</td></tr>
+   </tbody></table></div>
+   <p>どの案も最後に、同じ園・性別・身長区分の子の交換で、他の評価を保ちながら知能検査値の平均や分布を改善できるかを調べます。知能検査値は学力そのものを表す点数ではありません。未確認の値は補わず、検査値が全く入力されていない組があればこの調整は行いません。</p>
+   <div class="mg-note"><b>１案しか出ないことがあります。</b> ３通りの考え方で調べた結果、同じ配置になった案を１つにまとめるためです。表示が１案でも３通りの探索を行っています。条件に合う案が見つからない場合は第10章を確認してください。</div>
+   <p>「最初の案と比べる」があるときは、調整によって各項目の差がどう変わったかを確認します。差が広がった項目も判断材料にしてください。選択後、すぐ「元に戻す」で選ぶ前の配置に戻れます。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">6</span><span><b>何を見れば、各組のバランスを判断できる？</b><small>インジケーター・数値一覧・園別・学級別・カードと凡例・五十音順</small></span></summary>
+  <div class="mg-content">
+   <h4>数値と子どもの顔ぶれを往復して見る</h4>
+   <div class="mg-table"><table><thead><tr><th>見たいもの</th><th>操作・読み方</th></tr></thead><tbody>
+   <tr><td>同じ園の子がどの組に分かれたか</td><td>「園別」。園名ごとに配置を見ます。園の希望と学校の方針の達成状況も確認します。</td></tr>
+   <tr><td>学級の顔ぶれ</td><td>「学級別」。組名と人数のボタンでその組へ移動できます。「カードを広く表示」で横に広げ、「全学級表示」で戻します。各組の左端の「特別支援」列には、名簿のH列が１・２の児童を表示します。０・未確認の児童は右側です。組を移ると、移動先でも同じ区分の列に入ります。組の人数には両方の児童を含みます。</td></tr>
+   <tr><td>人数と男女のバランス</td><td>学級名のそばに人数、男子・女子の人数が出ます。</td></tr>
+   <tr><td>各組の観点別の人数・検査値の分布</td><td>上部のインジケーターで「概要」「配慮」「身長・運動」「園別人数」「知能検査値」を切り替えます。同じ行の棒と数値を比べます。「数値一覧」で詳しい内訳も見られます。</td></tr>
+   <tr><td>条件が守られているか</td><td>③「配置を確認」または画面上部の確認結果を押す。NG・同組・未配置・園別の達成状況、未確認を確かめます。画面で条件を試している場合は元の条件との違いも表示されます。</td></tr>
+   </tbody></table></div>
+   <h4>配慮を表す数字の意味</h4>
+   <div class="mg-table"><table><thead><tr><th>表示</th><th>意味</th></tr></thead><tbody>
+    <tr><td>配慮５項目</td><td>行動・保護者・家庭の入力値と、言語・健康の該当（各１点）の合計。参考の点数です。</td></tr>
+    <tr><td>配慮あり／配慮２項目以上</td><td>行動・保護者・言語・家庭・健康のうち１項目以上／２項目以上に該当する児童の人数。</td></tr>
+    <tr><td>重点あり／重点２項目以上</td><td>行動・保護者・家庭のうち１項目以上／２項目以上が重点の児童数。</td></tr>
+    <tr><td>最大差</td><td>最も多い学級と最も少ない学級の差。平均が近くても分布は違うことがあります。</td></tr>
+    <tr><td>未確認、※、―</td><td>未確認を含む項目、または算出できない値。配慮なしの０と区別します。未確認３件・１名という表示は、１人に空欄が３項目ある場合です。</td></tr>
+   </tbody></table></div>
+   <p>複数項目に該当する児童も各人数の行では１人と数えます。２項目以上の行と重点２項目以上の行は重なり得るので、合計しません。「配慮２項目以上」「重点２項目以上」の人数は集団の確認用であり、直接の採点項目ではありません。実際に必要な支援は、数値だけでは決まりません。</p>
+   <div class="mg-note"><b>例えば、行動の重点配慮がA組４名、B組２名、C組２名だったら。</b> 人数の最大差は２名です。同時に保護者との連携や特別支援の人数、園ごとの配置を見ます。条件を満たしながら差を縮められる交換候補があるかを第７章の手順で試します。</div>
+   <h4>児童カードを読む</h4>
+   <div class="mg-card-example"><div class="mg-child"><div><small>ID 74</small><span>NG✓</span></div><div class="mg-card-numbers">検 105　長 2　運 3</div><b>児童名（例）</b><small>行動　申し送り</small></div><p><b>「標準」の表示例</b><br>左上はID、右上は関係の印。知能検査値・身長（小１、中２、大３）・運動（苦手１、普通２、得意３）と氏名、配慮の言葉が並びます。<br>「シンプル」「標準」「詳細」で情報量を変えます。</p></div>
+   <p>背景は水色が男子、桃色が女子、黄・緑は特別支援の区分です。左の帯は配慮の項目、太枠は行動・保護者・家庭の重点を示します。固定した児童は氏名が茶色になります。色・記号の詳細は左ガイドの「凡例　カードの読み方」を開いてください。</p>
+   <div class="mg-table"><table><thead><tr><th>関係の印</th><th>配置の意味</th></tr></thead><tbody>
+    <tr><td><b>NG?</b> ／ <b>NG✓</b> ／ <b>💔</b></td><td>別組指定。未配置あり／別組にできている／同組にしてしまっている。</td></tr>
+    <tr><td><span class="mg-chain">赤い鎖</span> ／ 赤い鎖 ? ／ 赤い鎖 !</td><td>同組指定。全員同組／全員未配置／分かれたか一部未配置。</td></tr>
+   </tbody></table></div>
+   <p>カード右上の関係の印を押すと本人と相手を強調します。もう一度押すと解除できます。左クリックで個人の詳細を開き、「同じ園の子を強調」も使えます。</p>
+   <h4>探す・並べ替える・画面を広くする</h4>
+   <p>検索は氏名・ふりがな・ID、絞り込みは特別支援・行動・保護者・健康・言語・リーダー・別の組（NG）・同じ組（ペア）を使います。上部の並べ替えは名簿順、五十音、身長、知能検査値、運動、リーダー、配慮、男子先、女子先の９種類です。「五十音」はふりがな順（同じ読みは名簿順、空欄は最後）。身長は小さい順、検査値・配慮は高い順です。カードの表示順だけを変えます。「名簿順」で戻せます。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">7</span><span><b>先生方の児童理解を生かして調整するには？</b><small>交換・移動・固定・変更前後の比較・交換候補・取り消し</small></span></summary>
+  <div class="mg-content">
+   <p>配置案を開いたら、③「見比べて調整する」を使います。直接カードを動かしても、移動・交換によって変わる人数や条件を確認してから反映できます。</p>
+   <div class="mg-table"><table><thead><tr><th>やりたいこと</th><th>操作</th></tr></thead><tbody>
+    <tr><td>１人を別の組へ移動</td><td>カードを別の組の空白にドラッグして放す。</td></tr>
+    <tr><td>２人を交換</td><td>カードを交換相手のカードに重ねて放す。</td></tr>
+    <tr><td>動かしたくない児童を固定・解除</td><td><strong>カードを右クリック。</strong>もう一度右クリックすると解除。固定した児童は自動編成、交換、保存案の読み込みでも動きません。</td></tr>
+    <tr><td>個人の情報を見る</td><td>カードを左クリック。詳細欄が開きます。左クリックだけで固定状態は変わりません。</td></tr>
+    <tr><td>変更を取り消す／やり直す</td><td>上部の「元に戻す」／「やり直す」。画面の配置や固定の変更を１手ずつ戻す・進める操作です。</td></tr>
+   </tbody></table></div>
+   <h4>交換相手を探す／決まっている相手と交換する</h4>
+   <div class="mg-table"><table><thead><tr><th>ボタン</th><th>使い方</th></tr></thead><tbody>
+    <tr><td>交換候補を探す</td><td>人数差を縮めたい項目を選び、提示された２人を確認。必須条件を守れる範囲で候補を探します。「知能検査値の平均と分布」では追加調整と同様、同園・同性・同じ身長区分の交換を調べます。</td></tr>
+    <tr><td>移動・交換を試す</td><td>動かす子、交換か移動か、相手か行き先を選び、「変更後の人数を確認する」を押す。固定した子は選べません。</td></tr>
+   </tbody></table></div>
+   <h4>変更前と変更後を比べる</h4>
+   <ol><li>移動先・変更する児童、検査値の平均と分布、人数の変わる項目と園の結果を見ます。</li><li>納得できたら「この変更を反映する」。まだ調整が必要な場合は「途中の配置として反映する」が出ることがあります。反映後に条件を確認しながら調整します。</li><li>反映したくなければ「変更しない」。変更後に取り消す場合は「元に戻す」。</li></ol>
+   <p>候補が見つからなくても、他の調整方法がないと決まったわけではありません。全体を編成し直したいときは改めて「自動編成する」を押します。固定していない子は変わることがあります。固定した児童以外を一度未配置に戻したい場合は左にある「配置をリセット」を使います。固定した児童は残ります。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">8</span><span><b>検討中の案を残す・以前の案に戻るには？</b><small>２つの保存ボタンの違い・履歴の比較・復元・名簿の更新</small></span></summary>
+  <div class="mg-content">
+   <p>右上の緑の「保存」を開きます。<strong>途中の案を履歴に残す操作と、現在の配置を名簿に記録する操作は別です。</strong></p>
+   <h4>GAS版</h4><div class="mg-table"><table><thead><tr><th>ボタン</th><th>何が残る？</th></tr></thead><tbody><tr><td>スプレッドシートに保存</td><td>検討中の案に名前を付け、「編成案履歴」シートへ現在の配置を追加します。未配置や条件の未成立があっても記録できます。名簿の新クラスは変更しません。</td></tr><tr><td>名簿に保存</td><td>全員が配置済みで、画面の条件と読み込み時のシートの必須条件の両方を満たす案を、名簿の新クラス（F列）に記録します。固定情報も保存します。編成の優先順位や園・組み合わせの設定自体は保存しません。</td></tr></tbody></table></div><div class="mg-note"><b>協議で決める前の複数案は履歴に残す。</b> 名簿への保存で元のF列が変わります。「元に戻す」は画面内の操作で、すでに書き込まれた名簿までは戻しません。保存完了の表示と、シートのF列を確認してください。</div><h4>試用版</h4><div class="mg-table"><table><thead><tr><th>ボタン</th><th>何が残る？</th></tr></thead><tbody><tr><td>スプレッドシートに保存（練習）</td><td>名前を付けて配置をブラウザ内の履歴に残します。Googleへの書き込みはありません。</td></tr><tr><td>端末内に保存</td><td>練習中の名簿・条件・配置・固定を、このブラウザの保存領域に残します。環境によって保存領域を使えない場合は画面内だけに保持されます。</td></tr></tbody></table></div><p>保存は操作練習用です。実際の名簿に反映することはありません。</p>
+   <h4>保存した案と現在の案を比べる</h4>
+   <ol><li>「保存した案」から「今と比べる」を押すと、学級が違う児童と、現在・保存時の学級を見られます。</li><li>「配置を開く」で保存時の配置を読み込みます。現在の固定は優先されるため、開いた後の人数が保存時と違うことがあります。</li><li>読み込んだら「配置を確認」で、現在の指定を守れているかを見ます。保存案から戻るのは配置で、当時の名簿や条件・固定は復元しません。</li></ol>
+   <p>履歴を開く前に、残しておきたい現在の案を保存しておきましょう。名簿が異なる履歴は開けない場合があります。旧版の履歴は保存時の氏名・園を照合できないので、同じ名簿か確認してください。</p>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">9</span><span><b>職員会議で何を提案し、何を印刷する？</b><small>協議前の確認・提案資料・児童一覧・Googleドキュメント</small></span></summary>
+  <div class="mg-content">
+   <h4>協議前に確認すること</h4>
+   <ul class="mg-checklist"><li>未配置の児童がいないか。NG・同組・固定・園の必須条件が守られているか。</li><li>園の希望と学校の方針に対し、どんな結果になったか。</li><li>人数・男女・身長、配慮事項、特別支援、知能検査値などの内訳と、各組の実際の支援体制。</li><li>情報が未確認の児童について、何を確かめる必要があるか。</li></ul>
+   <h4>目的に合う資料を出力する</h4>
+   <div class="mg-table"><table><thead><tr><th>資料</th><th>ボタン・用途</th></tr></thead><tbody>
+    <tr><td>提案資料（A4）</td><td>上部「提案資料」、または④「職員会議の提案資料」。「編成案と確認事項」「学級ごとの人数と差」の２つのタブがあり、提案理由・協議事項を任意で記入できます。「レポートを印刷（Ａ４）」で両方を印刷します。</td></tr>
+    <tr><td>編成一覧（A3横を推奨）</td><td>上部「印刷」。園ごとに各組のカードを一覧にし、凡例も付けます。検索・絞り込み・折りたたみ中でも全員を印刷し、未配置の児童は別にまとめます。</td></tr>
+    <tr><td>Googleドキュメント</td><td>GAS版では「Googleドキュメントを作成」でレポート２面を新規文書に出力します。作成後に表示される「文書を開く」から確認します。初回は権限承認が必要な場合があります。自動共有は行いません。</td></tr><tr><td>文書に貼り付ける</td><td>「文書にコピー」で、提案資料の内容をコピーし、文書への貼り付けに利用できます。</td></tr>
+   </tbody></table></div>
+   <p>児童一覧を五十音順にしたいときは、先に「五十音」を選んでから「印刷」を押します。各園・学級の中でふりがな順になります。その他の並べ替えを選んでいる場合、印刷は名簿順です。印刷プレビューで用紙・向き・改ページを確認します。</p>
+   <div class="mg-note"><b>資料の取り扱いに注意。</b> 「氏名を隠す（ID表示）」を選ぶとカードと児童一覧はID表示になりますが、園や配慮情報は残ります。会議資料・案名・協議事項には児童名や個別の事情を不用意に記入せず、閲覧できる先生の範囲を確認してください。</div>
+  </div>
+ </details>
+ <details class="mg-chapter">
+  <summary><span class="mg-num">10</span><span><b>うまくいかないときは、どこを確認する？</b><small>案が出ない・警告・固定・表示が消えた・保存・入力の不一致</small></span></summary>
+  <div class="mg-content">
+   <div class="mg-table"><table><thead><tr><th>困ったこと</th><th>確認・対処</th></tr></thead><tbody>
+    <tr><td>自動編成で案が出ない</td><td>同組とNGの重なり、固定先、人数、園の必須指定を確認します。３学級に４人全員を別組にするなど、条件が両立しない場合があります。探索で見つからなかっただけの場合もあります。条件を勝手に緩めず、学校で見直してから再実行します。</td></tr>
+    <tr><td>案を１つしか選べない</td><td>同一の配置は１案にまとめています。３種類の考え方の説明を確認できます。</td></tr>
+    <tr><td>カードを動かせない、相手が出ない</td><td>固定していないかを確認します。右クリックで解除できます。ドラッグが難しい場合は「移動・交換を試す」を使います。</td></tr>
+    <tr><td>園や児童が見つからない</td><td>検索を消し、絞り込み・関係の強調を解除します。園名を押して折りたたみを開くか、「学級別」に切り替えます。</td></tr>
+    <tr><td>未確認が多い</td><td>「名簿を確認」の入力状況で項目・園を調べます。不明な値は空欄を維持し、確認できた情報だけ入力します。</td></tr>
+    <tr><td>条件を変えても配置が変わらない</td><td>条件の変更では現在の配置を変えません。反映後に「自動編成する」を押して新しい案を選びます。</td></tr>
+    <tr><td>条件を満たしていない</td><td>「配置を確認」を開いて対象児童・園・未配置・必須条件を見ます。途中の案は履歴に残して調整します。</td></tr>
+    <tr><td>名簿に保存できない</td><td>未配置や必須条件、読込時のシート条件を確認します。F列に数式がある場合は保存を中止します。必要なら履歴に残します。</td></tr><tr><td>他の先生が名簿・条件を更新した</td><td>古い状態からの書き込みは拒否されます。必要なら現在の案を印刷して控え、最新の名簿を読み込んで再検討してください。</td></tr><tr><td>読込時にエラーが出る</td><td>名簿の１行目・列順・データ、出身園シートの園名、NG・ペアのID、設定のクラス名、スプレッドシートのアクセス権限を確認します。</td></tr><tr><td>試用版の保存が残らない</td><td>ブラウザの保存領域を使用できるか確認します。ブラウザや端末が違うと同じ保存案が表示されない場合があります。</td></tr>
+   </tbody></table></div>
+  </div>
+ </details>
+ <div class="mg-part">実名簿を使う前に試してみたい先生へ</div>
+<details class="mg-chapter">
+ <summary><span class="mg-num mg-appendix">練</span><span><b>試用版で何を練習するとよい？</b><small>80名の架空データ・変更しない・交換候補・条件の矛盾</small></span></summary>
+ <div class="mg-content">
+  <p>試用版には80名の架空データがあります。Googleスプレッドシートへの接続はありません。実名を入力しないでください。</p>
+  <ol>
+   <li>「自動編成する」で案を作り、表の下のボタンで配置を開く。「園別」と「学級別」、上部の「五十音」「配慮」などの表示の違いを確かめます。</li>
+   <li>「配置を確認」から園別の達成状況を見ます。関係の印があるカードを押して相手を強調し、再度押して解除します。</li>
+   <li>カードをドラッグして交換を試し、変更前後を見て「変更しない」を押します。右クリックで固定・解除も試します。</li>
+   <li>右の「保存」を開き、「スプレッドシートに保存」で練習用の案を名前付きで残します。</li>
+   <li>左の「別の条件で試す」を開き、「交換の練習（リーダー性）」→「この条件に切り替える」。現在のデータ・条件・配置が入れ替わり、練習用の案が開きます。③「交換候補を探す」でリーダー性の人数差を縮める候補を選び、変更を反映した後、「元に戻す」を押します。</li>
+   <li>「別の条件で試す」から、園の方針の例、未確認が多い例、条件の矛盾の例を順に試します。矛盾があるときはエラーに書かれた条件を確認し、標準データに戻せます。</li>
+  </ol>
+  <p>「端末内に保存」で練習中の名簿・条件・配置をブラウザに保存できます。保存できないブラウザでは再読み込みで消えることがあります。「初期状態に戻す」は試用版の保存データを消す操作です。残したい練習案があるときは押さないでください。</p>
+ </div>
+</details>
+
+
+</div>
+
+</main><script>
+let previousOpen=null;
+window.addEventListener('beforeprint',()=>{if(previousOpen!==null)return;const sections=[...document.querySelectorAll('.r9guide details')];previousOpen=sections.map(d=>[d,d.open]);sections.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{if(previousOpen){previousOpen.forEach(([d,open])=>d.open=open);previousOpen=null}});
+</script></body></html>
