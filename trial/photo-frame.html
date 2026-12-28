@@ -1282,11 +1282,19 @@ body.board-detail27 #board-wrapper .card-line-2,body.board-detail27 #board-wrapp
    pointer-events:none;user-select:none
  }
  body.photo-frames-preview.board-detail27 #board-container .student-photo-frame-preview{width:64px}
- #photo-frame-switch{background:#edf5f4;border-color:#a8c5bf;color:#115e59;white-space:nowrap}
- #photo-frame-switch[aria-pressed="false"]{background:white;border-color:#d3dce0;color:#334956}
- #photo-frame-switch:disabled{opacity:.6;cursor:not-allowed}
+ .editor-toolbar49 .display-modes49{
+   border-inline:1px solid #c6d1d7;min-height:28px;padding-inline:9px;gap:11px;
+   align-items:center;flex-wrap:wrap
+ }
+ .editor-toolbar49 .display-modes49+.sort-controls{border-left:0}
+ .display-mode49{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+   font-size:12px;font-weight:650;color:#334956;cursor:pointer;min-height:28px}
+ .display-mode49 input{accent-color:#1768cc;width:15px;height:15px;margin:0;flex:none;cursor:pointer}
+ .display-mode49 input:focus-visible{outline:2px solid #185d91;outline-offset:2px}
+ .display-mode49 input:disabled{cursor:not-allowed}
+ .display-mode49 input:disabled+span{color:#7c8b94;cursor:not-allowed}
 }
-@media print{.student-photo-frame-preview{display:none!important}}
+@media print{.student-photo-frame-preview,.display-modes49{display:none!important}}
 </style>
 </head>
 <body class="left-open right-closed photo-frames-preview">
@@ -1412,12 +1420,6 @@ body.board-detail27 #board-wrapper .card-line-2,body.board-detail27 #board-wrapp
       <button class="tag-btn active" id="cardmode-standard" onclick="setCardMode('standard')">標準</button>
       <button class="tag-btn" id="cardmode-detail" onclick="setCardMode('detail')">詳細</button>
     </div>
-    <label style="display:block; font-size:0.8rem; cursor:pointer; margin-bottom:6px;">
-      <input type="checkbox" id="check-anonymous" onchange="toggleAnonymous()"> 🕶️ 匿名モード（氏名を伏せる）
-    </label>
-    <label style="display:block; font-size:0.8rem; cursor:pointer; margin-bottom:6px;">
-      <input type="checkbox" id="check-photo-omit" onchange="setPhotoFrameOmitted_(this.checked)"> 📷 顔写真省略モード
-    </label>
     <label style="display:block; font-size:0.8rem; cursor:pointer;">
       <input type="checkbox" id="check-pair" checked onchange="refreshView()"> 🔵 ペア（全員必ず）の同組表示
     </label>
@@ -1438,8 +1440,11 @@ body.board-detail27 #board-wrapper .card-line-2,body.board-detail27 #board-wrapp
 <button class="btn btn-grey" id="btn-redo" onclick="performRedo()" disabled title="やり直す">↷</button>
 <button class="btn btn-grey" id="board-view27" onclick="setBoard27_(!document.body.classList.contains('board-detail27'))" aria-pressed="false">カードを広く表示</button>
 </div>
-<button type="button" class="btn btn-grey" id="photo-frame-switch" aria-pressed="true" onclick="togglePhotoFramePreview_()" title="顔写真が入る場所だけを表示します">顔写真枠を隠す</button>
 <button type="button" class="btn" id="graphSwitch" aria-expanded="true" onclick="toggleIndicators()">インジケーターを隠す</button>
+<div class="toolbar-section display-modes49" role="group" aria-label="表示モード">
+  <label class="display-mode49" title="氏名をIDに変え、顔写真枠も隠します"><input type="checkbox" id="check-anonymous" onchange="toggleAnonymous()"><span>匿名モード</span></label>
+  <label class="display-mode49" title="氏名や配慮事項はそのまま、顔写真枠だけを隠します"><input type="checkbox" id="check-photo-omit" onchange="setPhotoFrameOmitted_(this.checked)"><span>顔写真省略モード</span></label>
+</div>
 <div class="toolbar-section sort-controls"><span class="sort-label">並べ替え</span>
 <button class="btn-sort" onclick="sortStudents('score')">学力</button><button class="btn-sort" onclick="sortStudents('sport')">運動</button><button class="btn-sort" onclick="sortStudents('leader')">リーダー</button><button class="btn-sort" onclick="sortStudents('boy_first')">男子先</button><button class="btn-sort" onclick="sortStudents('girl_first')">女子先</button>
 </div>
@@ -1572,7 +1577,7 @@ body.board-detail27 #board-wrapper .card-line-2,body.board-detail27 #board-wrapp
 <details class="manual-section"><summary>1　名簿を確認する</summary><p>体験版は入力済みの架空の名簿を使います。A・B・C組と80人の人数を確認してください。すでに配置されていれば「配置を確認」から始めます。</p></details>
 <details class="manual-section"><summary>2　編成の方針を決める</summary><p>左の赤い「配慮する項目を選ぶ」を開き、<b>特定の学級に集中させたくない配慮事項</b>があれば順位を付けます。例えば友達関係を１位にすると、他の優先条件が同じ案の中で、友達関係に配慮が必要な児童が集中しない案を優先します。</p><p>順位を付けなくても編成できます。「この設定を使う」を押しても現在の配置は変わりません。次に編成案を作ってください。１と２は人数としてはどちらも１人と数えます。</p><p>伴奏者を各組に分けたいときは「ピアノ伴奏可能な児童の配置を考慮」にチェックを入れます。組が決まっている児童は先に移し、カードを右クリックして固定します。</p></details>
 <details class="manual-section"><summary>3　最初の編成案を作る</summary><p>左の「編成案をつくる」にある３つのボタンから選びます。</p><table class="manual-table"><thead><tr><th>ボタン</th><th>どんな案を作る？</th></tr></thead><tbody><tr><td>配慮を重視</td><td>各組の配慮点の差を小さくする案。配慮点は支援の必要性を見比べる参考値です。</td></tr><tr><td>学力を重視</td><td>各組の学力評価の合計の偏りを小さくする案。平均や分布も確認します。</td></tr><tr><td>リーダーを重視</td><td>各組のリーダー評価の合計の偏りを小さくする案。評価４以上の人数も確認します。</td></tr></tbody></table><p>どの方法でも固定・NG・ペア（全員必ず）・人数や男女のバランスなどを考慮します。条件を満たせない案が残ることもあります。</p><p>自動編成の最後に、特別支援の児童や複数の配慮が必要な児童が一つの組に集中していないかを確認します。固定や組み合わせ、指定した優先項目などを守れる範囲で、２人の交換を試します。人数に差が残るときは、各組でどのような支援ができるかを先生方で確認してください。</p><p>一部の児童を配置済みの場合だけ「配置済みの児童は動かさない」が表示されます。チェックありなら残りの児童だけ、なしなら固定した児童以外を編成し直します。「案の比較・最終確認」で「３つの案を作る」ときも同じです。このチェックで児童が固定されることはありません。履歴から選んだ案には適用されません。</p><p>今の案を変えずに３案を作るには「案の比較・最終確認」→「３つの案を作る」を使います。</p></details>
-<details class="manual-section"><summary>4　各学級の児童構成を確認する</summary><p>この試用版では、カードに顔写真が入る枠だけを表示しています。左メニューの表示設定で「顔写真省略モード」にチェックすると、氏名や配慮事項を残したまま、写真枠だけを隠せます。チェックを外すと元に戻ります。上部の「顔写真枠を隠す」「顔写真枠を表示」でも切り替えられます。匿名モードでは氏名と写真枠の両方を隠します。写真登録やGoogleドライブへの接続は行いません。印刷は従来どおりです。</p><p>まだ誰も配置されていないときは、分布グラフを省いて児童カードを見る場所を確保しています。１人でも配置するとグラフが表示されます（インジケーターを隠している場合を除きます）。</p><p>カードを広く見たいときは、上部のオレンジ色の「インジケーターを隠す」を押します。全学級の平均・配慮の集計・グラフが隠れ、組名と人数は残ります。「インジケーターを表示」で元に戻せます。隠していても印刷には集計が入ります。</p><p>上部の「配置を確認」で、未配置の児童、NG・ペア（全員必ず）・ペア（だれか一人は）の状況を確かめます。違反や希望未成立がある場合は対象の児童を確認します。</p><p>各組の人数・男女、学力やリーダーの分布、配慮が必要な児童の内訳を確認します。「学級編成案・提案資料」→「詳細集計」でも一覧できます。</p><table class="manual-table"><thead><tr><th>表示</th><th>読むときのポイント</th></tr></thead><tbody><tr><td>人数・評価の差</td><td>最も多い組と最も少ない組の差です。平均が近くても評価の分布は異なることがあります。</td></tr><tr><td>NG・ペア（全員必ず）・ペア（だれか一人は）</td><td>NGは別の組にする２人、ペア（全員必ず）は全員を同じ組にするグループ。ペア（だれか一人は）は候補のうち１人以上と同じ組になれば成立です。</td></tr><tr><td>配慮点・最優先・複数該当</td><td>配慮点は５項目の参考値。「最優先」は２がある児童、「複数該当」は１か２が２項目以上ある児童。健康は種類別に集計します。</td></tr><tr><td>特別支援・評価の分布</td><td>特別支援の児童数も確認します。学力・運動・リーダーの集計では、特別支援の児童と未入力・範囲外の評価を除きます。</td></tr><tr><td>―・照合不可</td><td>０件と同じではありません。入力の欠けやIDの不一致などを確認します。</td></tr></tbody></table><p class="manual-note"><b>数値だけで決めない。</b> 配慮点が近くても、実際に必要な支援や人間関係、特別支援の児童数は違います。カードを押して個別の情報を確かめてください。</p><p>カードの色や記号は左の「凡例」を開いて確認できます。検索・絞り込みを使えば児童を探せます。</p></details>
+<details class="manual-section"><summary>4　各学級の児童構成を確認する</summary><p>この試用版では、カードに顔写真が入る枠だけを表示しています。上部の「顔写真省略モード」にチェックすると、氏名や配慮事項を残したまま、写真枠だけを隠せます。チェックを外すと元に戻ります。「匿名モード」にチェックすると、氏名をIDに変え、写真枠も隠します。写真登録やGoogleドライブへの接続は行いません。印刷は従来どおりです。</p><p>まだ誰も配置されていないときは、分布グラフを省いて児童カードを見る場所を確保しています。１人でも配置するとグラフが表示されます（インジケーターを隠している場合を除きます）。</p><p>カードを広く見たいときは、上部のオレンジ色の「インジケーターを隠す」を押します。全学級の平均・配慮の集計・グラフが隠れ、組名と人数は残ります。「インジケーターを表示」で元に戻せます。隠していても印刷には集計が入ります。</p><p>上部の「配置を確認」で、未配置の児童、NG・ペア（全員必ず）・ペア（だれか一人は）の状況を確かめます。違反や希望未成立がある場合は対象の児童を確認します。</p><p>各組の人数・男女、学力やリーダーの分布、配慮が必要な児童の内訳を確認します。「学級編成案・提案資料」→「詳細集計」でも一覧できます。</p><table class="manual-table"><thead><tr><th>表示</th><th>読むときのポイント</th></tr></thead><tbody><tr><td>人数・評価の差</td><td>最も多い組と最も少ない組の差です。平均が近くても評価の分布は異なることがあります。</td></tr><tr><td>NG・ペア（全員必ず）・ペア（だれか一人は）</td><td>NGは別の組にする２人、ペア（全員必ず）は全員を同じ組にするグループ。ペア（だれか一人は）は候補のうち１人以上と同じ組になれば成立です。</td></tr><tr><td>配慮点・最優先・複数該当</td><td>配慮点は５項目の参考値。「最優先」は２がある児童、「複数該当」は１か２が２項目以上ある児童。健康は種類別に集計します。</td></tr><tr><td>特別支援・評価の分布</td><td>特別支援の児童数も確認します。学力・運動・リーダーの集計では、特別支援の児童と未入力・範囲外の評価を除きます。</td></tr><tr><td>―・照合不可</td><td>０件と同じではありません。入力の欠けやIDの不一致などを確認します。</td></tr></tbody></table><p class="manual-note"><b>数値だけで決めない。</b> 配慮点が近くても、実際に必要な支援や人間関係、特別支援の児童数は違います。カードを押して個別の情報を確かめてください。</p><p>カードの色や記号は左の「凡例」を開いて確認できます。検索・絞り込みを使えば児童を探せます。</p></details>
 <details class="manual-section"><summary>5　教師の児童理解を生かして調整する</summary><table class="manual-table"><thead><tr><th>やりたいこと</th><th>操作</th></tr></thead><tbody><tr><td>１人を移動</td><td>カードを別の組の空白部分に持っていき、放します。</td></tr><tr><td>２人を交換</td><td>固定していない相手のカードの上に重ねて放します。固定した相手と重ねても配置は変わりません。タッチ画面では少し押してから動かします。</td></tr><tr><td>固定・解除</td><td>カードを右クリック、または動かさず長押し。再度同じ操作で解除します。</td></tr><tr><td>やり直す</td><td>「↶ 元に戻す」で１手戻り、「↷」でやり直します。</td></tr><tr><td>関係児童を見る</td><td>カードのNG・<svg class="pair-icon-all" role="img" aria-label="全員必ず" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#fff" stroke-width="5" fill="none"/><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#da1627" stroke-width="3.1" fill="none"/></svg>・<svg class="pair-icon-one" role="img" aria-label="だれか一人は" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g stroke="#485463" stroke-width="1.45" fill="#C0C0C0"><path d="M1 7 5 5l3 2h8l3-2 4 2-3 9-3 1-4 4-3-1-6-4Z"/><path fill="#e1e5eb" d="m5 7 3-2 4 1 4-1 3 2-2 7-5-4-2 2c-2 2-5 0-3-2l4-4"/><path d="m17 14 1 1c2 2-1 4-2 3l-3-3m3 3c0 2-2 2-3 1l-2-2M5 7l-2 7m16-7 2 7" fill="none"/></g></svg>のマークを押すと関係児童が強調されます。同じマークをもう一度押すと解除。詳細表示は「×」で閉じます。</td></tr></tbody></table><h4>２種類のペアの見分け方</h4><p>色と形でペアの種類を、マークの横の記号で今の配置を確認します。<b>赤い鎖だけなら、全員が同じ組です。</b></p><table class="manual-table"><thead><tr><th>カードの表示</th><th>同じ組にする相手</th><th>「!」が付いたら</th></tr></thead><tbody><tr><td><svg class="pair-icon-all" role="img" aria-label="全員必ず" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#fff" stroke-width="5" fill="none"/><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#da1627" stroke-width="3.1" fill="none"/></svg> 赤い鎖<br>ペア（全員必ず）</td><td>登録した全員です。例えば３人なら、３人とも同じ組にします。</td><td><svg class="pair-icon-all" role="img" aria-label="全員必ず" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#fff" stroke-width="5" fill="none"/><path d="M10 7 13 4a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8" stroke="#da1627" stroke-width="3.1" fill="none"/></svg>! 別の組に分かれています。鎖を押して相手の組を確認します。</td></tr><tr><td><svg class="pair-icon-one" role="img" aria-label="だれか一人は" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g stroke="#485463" stroke-width="1.45" fill="#C0C0C0"><path d="M1 7 5 5l3 2h8l3-2 4 2-3 9-3 1-4 4-3-1-6-4Z"/><path fill="#e1e5eb" d="m5 7 3-2 4 1 4-1 3 2-2 7-5-4-2 2c-2 2-5 0-3-2l4-4"/><path d="m17 14 1 1c2 2-1 4-2 3l-3-3m3 3c0 2-2 2-3 1l-2-2M5 7l-2 7m16-7 2 7" fill="none"/></g></svg> シルバーの握手<br>ペア（だれか一人は）</td><td>本人と候補のうち少なくとも１人です。候補が２人なら、どちらか１人でも、２人とも一緒でも希望がかないます。</td><td><svg class="pair-icon-one" role="img" aria-label="だれか一人は" width="1.32em" height="1.32em" style="vertical-align:-.28em;pointer-events:none;flex:none;print-color-adjust:exact" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g stroke="#485463" stroke-width="1.45" fill="#C0C0C0"><path d="M1 7 5 5l3 2h8l3-2 4 2-3 9-3 1-4 4-3-1-6-4Z"/><path fill="#e1e5eb" d="m5 7 3-2 4 1 4-1 3 2-2 7-5-4-2 2c-2 2-5 0-3-2l4-4"/><path d="m17 14 1 1c2 2-1 4-2 3l-3-3m3 3c0 2-2 2-3 1l-2-2M5 7l-2 7m16-7 2 7" fill="none"/></g></svg>! 本人が候補の誰とも同じ組になっていません。握手を押して候補を確認します。</td></tr></tbody></table><p>握手は希望を登録した本人のカードに表示します。両方のマークがあるときは、それぞれ押して相手を確認してください。もう一度同じマークを押すと強調表示が消えます。</p><p><b>「?」が付いたら</b>　まだ組が決まっていない児童がいるか、IDを照合できていません。「配置を確認」を開き、未配置の児童や入力したIDを確かめます。</p><p>別の組にする２人は、別の組ならNG✓、同じ組なら💔です。移動や交換のたびに表示が変わります。</p><h4>判断に迷うときの３つのボタン</h4><table class="manual-table"><thead><tr><th>ボタン</th><th>使い方</th></tr></thead><tbody><tr><td>移動・交換を試す</td><td>児童と移動先を選び「結果を見る」。移動や交換の前後で何が変わるかを確認します。</td></tr><tr><td>交換候補を探す</td><td>小さくしたい差を選び「候補を探す」を押します。「交換前後を見る」で、ほかの項目の変化と、２人が新しい組で安心して過ごせるかを確かめます。候補を見るだけでは配置は変わりません。</td></tr><tr><td>案の比較・最終確認</td><td>「３つの案を作る」で現在案と見比べます。案の名前を押すと組が変わる児童を確認できます。</td></tr></tbody></table><p>確認だけなら元の配置は変わりません。「画面に反映」のボタンを押したときに配置が変わります。交換候補は固定・NG・ペア（全員必ず）・成立済みのペア（だれか一人は）などを守る２人交換の候補です。候補がなくても、別の調整方法がないとは限りません。</p><p>全員の配置をやり直すには、右上の「保存」を開き、右メニュー最下部の「配置をリセット」を押します。確認すると全員の固定が外れ、未配置に戻ります。直後に「元に戻す」を押すと配置と固定が戻ります。保存済みの名簿や履歴は変わりません。</p></details>
 <details class="manual-section"><summary>6　職員会議で案を協議する</summary><ol><li>「案の比較・最終確認」から「現在案の最終確認」を開き、未配置や組み合わせ、各組の偏りを確かめます。承認・保存は行いません。</li><li>左の「学級編成案・提案資料」を開き、年度・学年、提案理由、協議事項を必要に応じて入力します。</li><li>「提案資料を印刷」で資料を出力します。実際のGAS版ではGoogleドキュメントも作成できますが、体験版では印刷のみです。</li><li>児童カードの一覧が必要なら「印刷」を使います。編成全体と凡例を印刷できます。A3横向きを推奨します。</li></ol><p class="manual-note">投影・印刷・文書共有の前には閲覧範囲を確認します。「匿名モード」は氏名をIDに変える機能であり、閲覧制限ではありません。案名やメモ、協議事項に児童名や個別の事情を入れないでください。</p></details>
 <details class="manual-section"><summary>7　検討中の案を残す・名簿に保存する</summary><p>右上の緑の「保存」を押すと右メニューが開きます。メニューを開くだけでは書き込みは行われません。「保存した案」の「今と比べる」で移動した児童を確認できます。「再読み込み」は案の一覧だけを更新します。</p><table class="manual-table"><thead><tr><th>目的</th><th>操作と保存先</th></tr></thead><tbody><tr><td>検討中の案を残す</td><td>「保存」→「案を履歴に残す」で名前を付けます。試用画面の履歴に残ります。学校の名簿は変わりません。</td></tr><tr><td>過去の案と比べる</td><td>「案の比較・最終確認」で履歴を選び「比較に追加」。名簿、条件、固定、配慮設定などが異なる案は比較できません。</td></tr><tr><td>履歴を戻す</td><td>右上の「保存」→「保存した案」から「復元」。今の名簿を使って画面の組・固定だけを戻します。</td></tr><tr><td>この画面だけに残す</td><td>「保存」→「この画面の履歴に保存」。再読み込みで消えます。</td></tr><tr><td>名簿を更新する</td><td>「保存」→「名簿に保存」で変更箇所を確認し「この内容で保存する」を押します。ダミー名簿への保存を模擬します。</td></tr></tbody></table><p>配置をリセットしただけでは名簿は変わりません。全員が未配置のまま保存すると、保存済みの新組と固定を消すため、もう一度確認が出ます。途中の案でも名簿に保存できます。未配置の児童の新組は空欄になります。協議で決める前に、未配置・条件未成立の児童を確認します。</p><p class="manual-note">「↶」は画面の配置を戻すだけです。保存済みの名簿は戻りません。実際のGAS版では保存後に名簿の「新組」「ロック」を確認します。</p></details>
@@ -1663,22 +1668,12 @@ function syncPhotoFramePreview_(){
     checkbox.disabled=!!viewSettings.anonymous;
     checkbox.title=viewSettings.anonymous?'匿名モード中は顔写真枠も非表示です':'氏名や配慮事項はそのまま表示し、顔写真枠だけを省略します';
   }
-  const button=document.getElementById('photo-frame-switch');
-  if(button){
-    button.textContent=visible?'顔写真枠を隠す':'顔写真枠を表示';
-    button.setAttribute('aria-pressed',String(visible));
-    button.disabled=!!viewSettings.anonymous;
-    button.title=viewSettings.anonymous?'匿名モード中は非表示です':'顔写真が入る場所だけを表示します';
-  }
 }
 function setPhotoFrameOmitted_(omit){
   if(!viewSettings.anonymous&&!busyTrial){
     photoFramePreviewRequested_=!omit;
   }
   syncPhotoFramePreview_();
-}
-function togglePhotoFramePreview_(){
-  setPhotoFrameOmitted_(photoFramePreviewRequested_);
 }
 
 // 匿名モード中は氏名の代わりにIDを返す（カード・詳細・トースト・検証一覧で共用）
