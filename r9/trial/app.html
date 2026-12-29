@@ -599,7 +599,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
 <div id="rpActions"><span id="rpMsg" role="status" aria-live="polite">どちらのタブからも両方の内容を出力します。</span><button type="button" onclick="copyReport()">文書にコピー</button><button type="button" onclick="window.print()" id="printProposal">提案資料を印刷</button><button type="button" id="createProposalDoc" onclick="exportDoc(this)">Googleドキュメントを作成</button></div>
 <div id="rpBody" class="rpDoc"></div>
 </div></div>
-<div id="manual-modal" class="modal" role="dialog" aria-label="使い方"><div class="modal-content wide"><div class="modal-header"><span class="modal-title">使い方　｜　新入生 学級編成</span><button class="modal-close" aria-label="閉じる" onclick="closeManual()">&times;</button></div>
+<div id="manual-modal" class="modal" role="dialog" aria-label="使い方"><div class="modal-content wide"><div class="modal-header"><span class="modal-title">使い方（図解）　｜　新入生 学級編成</span><button class="modal-close" aria-label="閉じる" onclick="closeManual()">&times;</button></div>
 <div class="r9guide">
  <div class="mg-intro">
   <span class="mg-kicker">令和９年度 新入生学級編成　ver.2.0</span>
@@ -607,9 +607,9 @@ body.sidebar-closed #sidebar{visibility:hidden}
   <p>出身園から寄せられた希望、子ども同士の関係、人数や配慮事項をもとに案を作成し、先生方で見比べて調整するアプリです。<strong>アプリは編成案を提案し、最終的な学級編成は教職員が判断します。</strong></p>
   <div class="mg-edition"><b>試用版（練習用80名）</b>　架空の名簿で操作を試すことができます。Googleスプレッドシートに接続しません。最後の「試用版で何を練習するとよい？」もご覧ください。</div>
  </div>
- <div class="mg-part">名簿を担当する先生へ</div>
+ <p class="vg-label">操作図は実際のボタン名・位置に合わせた模式図です。アプリの画面で操作してください。</p><p><b>名簿を用意する先生は第１章から。</b> 名簿ができている先生は第２章から。試用版では架空の80名を使います。</p><div class="mg-part">名簿を担当する先生へ</div>
 <details class="mg-chapter" open><summary><span class="mg-num">1</span><span><b>名簿を作る・人数を確認する</b><small>名簿作成ガイドを開く → 入力する → 元の名簿と照合する</small></span></summary>
-<div class="mg-content">
+<div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">スプレッドシート上部</span><span class="vg-btn neutral">🟨 名簿作成ガイド</span><br>▼ 入力の手引きを開く</div><div><h4>① 入力の手引きを開く</h4><p>右側のガイドを表示したまま入力。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">下のシートタブ：設定・出身園</span><table class="vg-sheet"><tr><th>A</th><th>B</th></tr><tr><td>クラス名</td><td>A,B,C</td></tr></table><div class="vg-tabs"><span>設定</span><span>出身園</span><span>名簿</span><span>NG</span><span>ペア</span></div></div><div><h4>② 組名と園名を登録</h4><p>設定B2に組名。出身園B列に１園ずつ。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">シートタブ：名簿（２行目から）</span><table class="vg-sheet"><tr><th>A ID</th><th>B 氏名</th><th>C ふりがな</th><th>D 性別</th><th>E 出身園</th></tr><tr><td>101</td><td>花野 あお</td><td>はなの あお</td><td>女</td><td>さくら園</td></tr></table></div><div><h4>③ １人１行で入力</h4><p>新クラスF列は初回空欄。未確認の情報も空欄。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">名簿作成ガイド</span><span class="vg-btn neutral">入力を確認する</span><br>児童数・園数・学級数</div><div><h4>④ 元の名簿と照合する</h4><p>人数だけでなく、氏名も確認。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
 <p><b>名簿ができている方へ</b>　担当者から届いたアプリのURLを開き、第２章で学級名と児童数を確認します。試用版では架空の80名で始められます。</p>
 <h4>① 名簿作成ガイドを開く</h4>
 <p>学校のGoogleスプレッドシートを開き、上部の「名簿作成ガイド」→「入力の手引きを開く」を選びます。右側に手引きを表示したまま入力できます。</p>
@@ -623,10 +623,10 @@ body.sidebar-closed #sidebar{visibility:hidden}
 <p>「名簿作成ガイド」→「入力を確認する」を選び、児童数・園数・学級数を元の資料と照合します。指摘があれば該当する行を直し、もう一度確認します。</p>
 <p>例えば、元の名簿が80名で画面が79名なら、園ごとに人数を比べ、差のある園の氏名とIDを確認します。人数が合っていても、同じ児童の二重登録と別の児童の入力漏れが重なる場合があります。最後に氏名も照合します。</p>
 <p>アプリをすでに開いている場合は、作業中の案を保存してから開き直します。園別の人数を確かめてから編成に進みます。</p>
-</div></details>
+</details></div></details>
 <details class="mg-chapter">
  <summary><span class="mg-num mg-appendix">A</span><span><b>名簿のどの列に、何を入力する？</b><small>５枚のシート・列と入力例・未確認の扱い</small></span></summary>
- <div class="mg-content">
+ <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">入力用シート</span><div class="vg-tabs"><span>設定</span><span>出身園</span><span>名簿</span><span>NG</span><span>ペア</span></div></div><div><h4>列と入力例</h4><p>下の詳しい表で列・値を確認。見出しを変更しない。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
   <p>学校で使う名簿はGoogleスプレッドシートを用います。新規作成時は Apps Script の関数 <code>setup</code> を実行すると５枚のシートが作られます。見出しは１行目、入力は２行目からです（設定は所定の項目を使用します）。各シートの列順と見出しを変更しないでください。練習用80名は別の空ファイルで <code>setupDemo</code> を実行します。</p>
   <div class="mg-table"><table><thead><tr><th>シート名</th><th>入力するもの</th></tr></thead><tbody>
    <tr><td>設定</td><td>クラス名・園規模の区分</td></tr>
@@ -674,11 +674,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <div><b>ペア（同組の２〜５人）</b><div class="mg-table"><table><thead><tr><th>ID1</th><th>ID2</th><th>ID3</th><th>ID4</th><th>ID5</th><th>理由</th></tr></thead><tbody><tr><td>12</td><td>14</td><td>16</td><td></td><td></td><td>同組希望</td></tr></tbody></table></div></div>
   </div>
   <p>画面にある「同じ園の子と一緒にする子」、編成の優先順位は試行用の設定です。現行シートに保存する専用欄はありません。画面で試したNG・ペア・園の方針を継続して利用する場合は、担当者が元のシートへ反映してください。</p>
- </div>
+ </details></div>
 </details>
 <details class="mg-chapter">
  <summary><span class="mg-num mg-appendix">B</span><span><b>初めての導入・更新　メニューがないとき</b><small>初期設定・練習用80名・デプロイ・アクセス権限・更新</small></span></summary>
- <div class="mg-content">
+ <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">Googleスプレッドシート</span>拡張機能 → Apps Script<br>Code.gs ／ Index.html</div><div><h4>① ソースを貼る</h4><p>ZIP内の２ファイルをセットで更新。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">Apps Script</span><span class="vg-btn neutral">setup</span><br>デプロイ → 新しいデプロイ</div><div><h4>② 初回だけ準備</h4><p>既存名簿は作り直さない。練習用ファイルで確認。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
   <h4>最初の導入</h4>
   <ol>
    <li>検証用の空のGoogleスプレッドシートを作成します。メニューから「拡張機能」→「Apps Script」を開きます。</li>
@@ -692,7 +692,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
   <h4>すでに利用している場合の更新</h4>
   <p>今回は <code>Code.gs</code> と <code>Index.html</code> の両方を差し替えて保存し、スプレッドシートを開き直します。設定済みの名簿を作り直す必要はありません。保存後、「デプロイを管理」から既存のウェブアプリを新しいバージョンに切り替えます。古い版から更新する場合は、同梱の「導入と確認.txt」に従い両ファイルをそろえ、コピー上で確認してください。</p>
   <p>履歴シートの「名簿照合」は保存時と現在の児童のID・氏名・園を照合します。編成案履歴のD列はこの用途です。旧版の履歴では照合できないため、年度ごとに別ファイルで運用してください。</p>
- </div>
+ </details></div>
 </details>
 <div class="mg-start">
   <h3>名簿ができたら　編成案を作る手順</h3>
@@ -709,9 +709,9 @@ body.sidebar-closed #sidebar{visibility:hidden}
 
  <details class="mg-chapter">
   <summary><span class="mg-num">2</span><span><b>アプリを開いたら何を確認する？</b><small>名簿を開く・情報が不足していないかを見る・画面の見方</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左上 → 左ガイド①</span><span class="vg-btn green">ガイド</span><br><span class="vg-btn neutral">名簿を確認</span><small>（GAS版）</small><br><span class="vg-btn neutral">名簿を見る・直す</span><small>（試用版）</small></div><div><h4>① 名簿を確認</h4><p>児童数・学級数・氏名・園・性別を見る。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">名簿画面</span>出身園で絞る<br><table class="vg-sheet"><tr><th>ID</th><th>氏名</th><th>出身園</th></tr><tr><td>101</td><td>花野 あお</td><td>さくら園</td></tr></table></div><div><h4>② 入力不足も確認</h4><p>未確認は０（該当なし）と区別。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <h4>名簿を確認する</h4>
-   <ol><li>左上の緑の「ガイド」を開き、①「名簿を確認」を押します。</li>
+   <ol><li>左上の緑の「ガイド」を開き、①「名簿を確認」（試用版は「名簿を見る・直す」）を押します。</li>
     <li>児童数、学級数、氏名、出身園、性別を確かめます。「出身園で絞る」で園ごとの名簿も確認できます。</li>
     <li>下部の入力状況で、情報が不足している項目と園を確かめます。未確認の情報は空欄のまま扱います。配慮事項の「０」は確認した結果「該当なし」を意味します。</li>
    </ol>
@@ -726,11 +726,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
     </div>
    </div>
    <p>左右の緑のボタンでガイド・保存欄をそれぞれ開閉できます。両方を閉じると編成画面が広がります。上部の「インジケーターを隠す」でグラフも閉じられます。開閉では配置は変わりません。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">3</span><span><b>園の希望や子ども同士の関係をどう反映する？</b><small>園別の方針・必須と希望・NG・同組・同園児と一緒に</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド①</span><span class="vg-btn red">園の希望・組み合わせ</span></div><div><h4>① 園の希望を確認</h4><p>園からの希望と学校の方針を別々に確認。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">園ごとの方針</span><table class="vg-sheet"><tr><th>園</th><th>希望</th><th>学校の方針</th></tr><tr><td>さくら園</td><td>まとめる</td><td>均等分散</td></tr></table></div><div><h4>② 学校の方針を選ぶ</h4><p>希望をそのまま必須条件にしない。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">別組／同組の指定</span>NG：101, 102<br>ペア：103, 104<br><span class="vg-btn ">園の希望・組み合わせを反映</span></div><div><h4>③ 条件を画面に反映</h4><p>園が異なる児童も指定できる。配置はまだ変わらない。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <p>左の赤い「園の希望・組み合わせ」を開きます。<strong>園からの希望は情報、学校の方針は編成で使う条件</strong>です。希望を入力・変更しても、学校の方針は自動では変わりません。</p>
    <h4>園ごとに方針を選ぶ</h4>
    <div class="mg-table"><table><thead><tr><th>学校の方針</th><th>使う場面</th></tr></thead><tbody>
@@ -750,11 +750,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <p>番号は名簿のIDです。同組とNGを重ねたり、固定先と矛盾したりすると編成できない場合があります。例えば「12,14」「14,16」の同組指定と「12,16」のNGは両立しません。</p>
    <p>変更したら「園の希望・組み合わせを反映」を押します。配置はそのままです。案を作り直すには青い「自動編成する」を押します。</p>
    <div class="mg-note"><b>試用版ではこの画面の条件を変えて練習できます。</b> 変更はGoogleスプレッドシートに送信されません。練習を続ける場合は「端末内に保存」を使います。</div>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">4</span><span><b>何を重視して編成する？</b><small>編成の優先順位・４つの設定例・最優先と必須の違い</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド①</span><span class="vg-btn purple">編成の優先順位</span></div><div><h4>① 何を重視するか選ぶ</h4><p>初期設定のままでも編成できる。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">優先順位</span><span class="vg-btn neutral">総合バランス</span><span class="vg-btn neutral">生活・支援</span><span class="vg-btn neutral">家庭との連携</span><span class="vg-btn neutral">集団形成</span><br><span class="vg-btn purple">優先順位を反映</span></div><div><h4>② 必要なら設定を変更</h4><p>最優先は必須とは異なる。反映後に自動編成する。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <p>左の紫の「編成の優先順位」を開きます。学級ごとの人数をできるだけそろえたい項目の優先順位を高くします。初期設定のままでも編成できます。</p>
    <div class="mg-table"><table><thead><tr><th>ボタン</th><th>重点を置く観点</th></tr></thead><tbody>
    <tr><td>総合バランス</td><td>初期の優先順位に戻す。</td></tr>
@@ -765,11 +765,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <p>ボタンを押すと項目ごとの「対象外・低・中・高・最優先」の設定がまとめて変わります。各項目を個別に変更することもできます。</p>
    <div class="mg-note"><b>最優先でも、必ず守る条件にはなりません。</b> NG、同組、固定、必須とした園の方針などを守った上で、偏りが小さい案を探すための設定です。「対象外」はその項目の人数をそろえるための重みを外します。知能検査値は別の調整で使い、申し送りは採点に用いません。</div>
    <p>例えば、複数の組に行動への重点配慮が必要な児童を分けたいときは、行動を高くします。「優先順位を反映」を押しても配置や園の設定は変わりません。自動編成を再実行して、どんな案になるかを確かめます。画面で変更した優先順位はGAS版では再読み込みで初期状態に戻ります。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">5</span><span><b>自動編成して、どの案を選ぶ？</b><small>３通りの考え方・案の違い・結果が１案のとき・検査値</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド②</span><span class="vg-btn ">自動編成する</span></div><div><h4>① 案を作る</h4><p>今の配置は、案を選ぶまで変わらない。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">案を比べる画面</span>項目ごとの人数／重点の集中／両方<br><span class="vg-btn ">この案で調整する</span></div><div><h4>② 案を選ぶ</h4><p>同じ配置なら１案にまとまる。違いを確認して選ぶ。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">中央：学級別</span>A組 <span class="vg-card ">101</span> B組 <span class="vg-card girl">102</span> C組 <span class="vg-card ">103</span></div><div><h4>③ 配置を開く</h4><p>ここから手動で調整する。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <ol><li>すでに組が決まっている児童は、その組に置いて右クリックで固定しておきます。今の案を残したいときは右の保存欄から履歴に残します。</li>
    <li>青い「自動編成する」を押します。計算中は待ちます。中止したい場合は「計算を中止する」。案を選ぶまでは現在の配置を維持します。</li>
    <li>表示された案の人数・配慮・園の状況を比べます。複数案では「案によって学級が変わる子を見る」「人数の違いをすべて見る」を開けます。</li>
@@ -784,11 +784,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <p>どの案も最後に、同じ園・性別・身長区分の子の交換で、他の評価を保ちながら知能検査値の平均や分布を改善できるかを調べます。知能検査値は学力そのものを表す点数ではありません。未確認の値は補わず、検査値が全く入力されていない組があればこの調整は行いません。</p>
    <div class="mg-note"><b>３通りで調べても、１案にまとまることがあります。</b> ３通りの考え方で調べた結果、同じ配置になった案を１つにまとめるためです。各案の見出しには、同じ組み合わせになった考え方をすべて示します。条件に合う案が見つからない場合は第10章を確認してください。</div>
    <p>「最初の案と比べる」があるときは、調整によって各項目の差がどう変わったかを確認します。差が広がった項目も判断材料にしてください。選択後、すぐ「元に戻す」で選ぶ前の配置に戻れます。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">6</span><span><b>何を見れば、各組のバランスを判断できる？</b><small>インジケーター・数値一覧・園別・学級別・カードと凡例・五十音順</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">中央上部</span><span class="vg-btn orange">園別</span><span class="vg-btn orange">学級別</span><span class="vg-btn orange">インジケーターを隠す</span><br><span class="vg-btn neutral">数値一覧</span></div><div><h4>① 見方を切り替える</h4><p>園の配置・学級の配置・グラフを確認。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">インジケーター：身長・運動</span>身長・小 <i class="vg-bar" style="width:45%"></i>8<br>運動・苦手 <i class="vg-bar motion" style="width:32%"></i>6</div><div><h4>② 同じ行の数を比べる</h4><p>棒と人数を学級間で比較。数値一覧も使う。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">学級別：右端に特別支援枠</span>A組　<span class="vg-card ">101 花野</span><span class="vg-card girl">102 山野</span><span class="vg-card support">特別支援 103</span></div><div><h4>③ 顔ぶれを確認</h4><p>特別支援の児童も所属学級に含まれる。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <h4>数値と子どもの顔ぶれを往復して見る</h4>
    <div class="mg-table"><table><thead><tr><th>見たいもの</th><th>操作・読み方</th></tr></thead><tbody>
    <tr><td>同じ園の子がどの組に分かれたか</td><td>「園別」。園名ごとに配置を見ます。園の希望と学校の方針の達成状況も確認します。</td></tr>
@@ -817,11 +817,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <p>カード右上の関係の印を押すと本人と相手を強調します。もう一度押すと解除できます。左クリックで右側の個人の詳細を開き、「同じ園の子を強調」も使えます。</p>
    <h4>探す・並べ替える・画面を広くする</h4>
    <p>左ガイドの「検索・絞り込み」では、下のボタンで該当カードを強調し、カード右上の関係の印で相手を強調します。検索は氏名・ふりがな・ID（匿名時はIDのみ）、絞り込みは特別支援・行動・保護者・健康・言語・リーダー・別の組（NG）・同じ組（ペア）を使います。編成前の名簿表示でも上部の並べ替えが使えます。並べ替えは名簿順、五十音、身長、知能検査値、運動、リーダー、配慮、男子先、女子先の９種類です。「五十音」はふりがな順（同じ読みは名簿順、空欄は最後）。身長は小さい順、検査値・配慮は高い順です。カードの表示順だけを変えます。「名簿順」で戻せます。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">7</span><span><b>先生方の児童理解を生かして調整するには？</b><small>交換・移動・固定・変更前後の比較・交換候補・取り消し</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">学級別：カードをドラッグ</span>A組 <span class="vg-card ">101</span> → B組［空白］</div><div><h4>移動</h4><p>カードを別の組の空白へ置く。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">学級別：カードをドラッグ</span>A組 <span class="vg-card ">101</span> ⇄ B組 <span class="vg-card girl">102</span></div><div><h4>交換</h4><p>相手のカードに重ねて放す。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">児童カード</span><span class="vg-card ">101 花野</span><br>右クリック・長押し → 固定／解除<br>左クリック → 詳細表示</div><div><h4>固定と詳細</h4><p>固定は右クリック。左クリックでは固定しない。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">変更前後の確認</span><span class="vg-btn ">この変更を反映する</span><span class="vg-btn neutral">変更しない</span></div><div><h4>変更を決める</h4><p>人数・必須条件を見比べてから反映。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <p>配置案を開いたら、③「見比べて調整する」を使います。直接カードを動かしても、移動・交換によって変わる人数や条件を確認してから反映できます。</p>
    <div class="mg-table"><table><thead><tr><th>やりたいこと</th><th>操作</th></tr></thead><tbody>
     <tr><td>１人を別の組へ移動</td><td>カードを別の組の空白にドラッグして放す。</td></tr>
@@ -838,11 +838,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <h4>変更前と変更後を比べる</h4>
    <ol><li>移動先・変更する児童、検査値の平均と分布、人数の変わる項目と園の結果を見ます。</li><li>納得できたら「この変更を反映する」。まだ調整が必要な場合は「途中の配置として反映する」が出ることがあります。反映後に条件を確認しながら調整します。</li><li>反映したくなければ「変更しない」。変更後に取り消す場合は「元に戻す」。</li></ol>
    <p>候補が見つからなくても、他の調整方法がないと決まったわけではありません。全体を編成し直したいときは改めて「自動編成する」を押します。固定していない子は変わることがあります。固定した児童以外を一度未配置に戻したい場合は右の「保存」を開き、最下部の「配置をリセット」を使います。固定した児童は残ります。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">8</span><span><b>検討中の案を残す・以前の案に戻るには？</b><small>２つの保存ボタンの違い・履歴の比較・復元・名簿の更新</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">右上の保存欄</span><span class="vg-btn green">保存</span><br><span class="vg-btn ">スプレッドシートに保存</span><br>編成案履歴</div><div><h4>検討中の案を残す</h4><p>履歴に記録する。名簿のF列は変わらない。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">決定後：右の保存欄</span><span class="vg-btn green">名簿に保存</span><br>名簿 F列：新クラス</div><div><h4>決定した配置を記録</h4><p>元の名簿を更新する。保存完了を確認。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">試用版のみ</span><span class="vg-btn ">ブラウザの履歴に保存</span><span class="vg-btn green">端末内に保存</span></div><div><h4>試用版の保存</h4><p>学校のシートには書き込まない。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <p>右上の緑の「保存」を開きます。<strong>途中の案を履歴に残す操作と、現在の配置を名簿に記録する操作は別です。</strong></p>
    <div class="mg-table"><table><thead><tr><th>ボタン</th><th>何が残る？</th></tr></thead><tbody><tr><td>スプレッドシートに保存（練習）</td><td>名前を付けて配置をブラウザ内の履歴に残します。Googleへの書き込みはありません。</td></tr><tr><td>端末内に保存</td><td>練習中の名簿・条件・配置・固定を、このブラウザの保存領域に残します。環境によって保存領域を使えない場合は画面内だけに保持されます。</td></tr></tbody></table></div><p>保存は操作練習用です。実際の名簿に反映することはありません。</p>
    <p>右の保存欄で、最後に読み込んだ名簿または保存した名簿と、今の配置・固定が同じかを確認できます。履歴に保存しても名簿は更新されません。園・組み合わせ・優先順位の変更は画面内だけです。</p>
@@ -850,11 +850,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <h4>保存した案と現在の案を比べる</h4>
    <ol><li>「保存した案」から「今と比べる」を押すと、学級が違う児童と、現在・保存時の学級を見られます。</li><li>「配置を開く」で保存時の配置を読み込みます。現在の固定は優先されるため、開いた後の人数が保存時と違うことがあります。</li><li>読み込んだら「配置を確認」で、現在の指定を守れているかを見ます。保存案から戻るのは配置で、当時の名簿や条件・固定は復元しません。</li></ol>
    <p>履歴を開く前に、残しておきたい現在の案を保存しておきましょう。名簿が異なる履歴は開けない場合があります。旧版の履歴は保存時の氏名・園を照合できないので、同じ名簿か確認してください。</p>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">9</span><span><b>職員会議で何を提案し、何を印刷する？</b><small>協議前の確認・提案資料・児童一覧・Googleドキュメント</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド④</span><span class="vg-btn purple">職員会議の提案資料</span></div><div><h4>① 提案資料を開く</h4><p>学級間の人数差・確認事項を見る。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">提案資料の画面</span><span class="vg-btn purple">提案資料を印刷</span><span class="vg-btn purple">Googleドキュメントを作成</span></div><div><h4>② 必要な形式で出力</h4><p>GoogleドキュメントはGAS版のみ。試用版は印刷・コピーで練習。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <h4>協議前に確認すること</h4>
    <ul class="mg-checklist"><li>未配置の児童がいないか。NG・同組・固定・園の必須条件が守られているか。</li><li>園の希望と学校の方針に対し、どんな結果になったか。</li><li>人数・男女・身長、配慮事項、特別支援、知能検査値などの内訳と、各組の実際の支援体制。</li><li>情報が未確認の児童について、何を確かめる必要があるか。</li></ul>
    <h4>目的に合う資料を出力する</h4>
@@ -865,11 +865,11 @@ body.sidebar-closed #sidebar{visibility:hidden}
    </tbody></table></div>
    <p>児童一覧を五十音順にしたいときは、先に「五十音」を選んでから「印刷」を押します。各園・学級の中でふりがな順になります。その他の並べ替えを選んでいる場合、印刷は名簿順です。印刷プレビューで用紙・向き・改ページを確認します。</p>
    <div class="mg-note"><b>資料の取り扱いに注意。</b> 上部の「匿名」を選ぶとカードと児童一覧はID表示になりますが、園や配慮情報は残ります。会議資料・案名・協議事項には児童名や個別の事情を不用意に記入せず、閲覧できる先生の範囲を確認してください。</div>
-  </div>
+  </details></div>
  </details>
  <details class="mg-chapter">
   <summary><span class="mg-num">10</span><span><b>うまくいかないときは、どこを確認する？</b><small>案が出ない・警告・固定・表示が消えた・保存・入力の不一致</small></span></summary>
-  <div class="mg-content">
+  <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド③</span><span class="vg-btn neutral">配置を確認</span></div><div><h4>条件を確認</h4><p>未配置、NG・同組、園の必須条件を確認。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">右の保存欄</span><span class="vg-btn neutral">再読み込み</span></div><div><h4>保存結果を確認</h4><p>未保存の案を残してから再読み込み。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
    <div class="mg-table"><table><thead><tr><th>困ったこと</th><th>確認・対処</th></tr></thead><tbody>
     <tr><td>自動編成で案が出ない</td><td>同組とNGの重なり、固定先、人数、園の必須指定を確認します。３学級に４人全員を別組にするなど、条件が両立しない場合があります。探索で見つからなかっただけの場合もあります。条件を勝手に緩めず、学校で見直してから再実行します。</td></tr>
     <tr><td>案を１つしか選べない</td><td>同一の配置は１案にまとめています。３種類の考え方の説明を確認できます。</td></tr>
@@ -880,12 +880,12 @@ body.sidebar-closed #sidebar{visibility:hidden}
     <tr><td>条件を満たしていない</td><td>「配置を確認」を開いて対象児童・園・未配置・必須条件を見ます。途中の案は履歴に残して調整します。</td></tr>
     <tr><td>試用版の保存が残らない</td><td>ブラウザの保存領域を使用できるか確認します。ブラウザや端末が違うと同じ保存案が表示されない場合があります。</td></tr>
    </tbody></table></div>
-  </div>
+  </details></div>
  </details>
  <div class="mg-part">実名簿を使う前に試してみたい先生へ</div>
 <details class="mg-chapter">
  <summary><span class="mg-num mg-appendix">練</span><span><b>試用版で何を練習するとよい？</b><small>80名の架空データ・変更しない・交換候補・条件の矛盾</small></span></summary>
- <div class="mg-content">
+ <div class="mg-content"><div class="vg-grid"><div class="vg-row"><div class="vg-screen"><span class="vg-head">試用版の左ガイド</span><span class="vg-btn ">自動編成する</span><br><span class="vg-btn ">この案で調整する</span></div><div><h4>まず案を開く</h4><p>架空80名で編成する。</p></div></div><div class="vg-arrow" aria-hidden="true">↓</div><div class="vg-row"><div class="vg-screen"><span class="vg-head">左ガイド③</span><span class="vg-btn neutral">交換候補を探す</span></div><div><h4>調整を試す</h4><p>交換して、元に戻す。</p></div></div></div><details class="vg-more"><summary>詳しい説明・注意点</summary>
   <p>試用版には80名の架空データがあります。Googleスプレッドシートへの接続はありません。実名を入力しないでください。</p>
   <ol>
    <li>「自動編成する」で案を作り、「この案で調整する」で配置を開く。「園別」と「学級別」、上部の「五十音」「配慮」などの表示の違いを確かめます。</li>
@@ -896,7 +896,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <li>「別の条件で試す」から、園の方針の例、未確認が多い例、条件の矛盾の例を順に試します。矛盾があるときはエラーに書かれた条件を確認し、標準データに戻せます。</li>
   </ol>
   <p>「端末内に保存」で練習中の名簿・条件・配置をブラウザに保存できます。保存できないブラウザでは再読み込みで消えることがあります。「初期状態に戻す」は試用版の保存データを消す操作です。残したい練習案があるときは押さないでください。</p>
- </div>
+ </details></div>
 </details>
 
 
@@ -3738,6 +3738,24 @@ body.sidebar-closed #sidebar{margin-left:-252px}
  .r9guide .mg-table td,.r9guide .mg-table th{padding:5px 6px}.r9guide .mg-chapter>summary small{font-size:11px}
 }
 
+
+.r9guide .vg-label{font-size:12px;color:#526575;margin:8px 0}
+.r9guide .vg-grid{display:grid;gap:7px;margin:12px 0 16px}
+.r9guide .vg-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;background:#fff;border:1px solid #d7e2e6;border-radius:7px}
+.r9guide .vg-screen{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:10px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.r9guide .vg-screen .vg-head{display:block;color:#536a7d;font-size:11px;font-weight:700;margin-bottom:5px}
+.r9guide .vg-row h4{border:0;padding:0;margin:0 0 5px;font-size:15px}
+.r9guide .vg-row p{margin:0;line-height:1.55}
+.r9guide .vg-btn{display:inline-block;color:#fff;background:#1768cc;border-radius:4px;padding:4px 9px;margin:3px 2px;font-weight:700;line-height:1.5}
+.r9guide .vg-btn.red{background:#b91c1c}.r9guide .vg-btn.purple{background:#7b1fa2}.r9guide .vg-btn.green{background:#19734e}.r9guide .vg-btn.orange{background:#b65308}.r9guide .vg-btn.neutral{background:#fff;color:#244b65;border:1px solid #b7c8d4}
+.r9guide .vg-arrow{color:#1766b5;font-size:18px;font-weight:bold;text-align:center;line-height:1}
+.r9guide .vg-card{display:inline-block;background:#dceefd;border:1px solid #8da9c2;border-radius:3px;padding:5px 8px;margin:3px;color:#243f52;font-weight:bold}
+.r9guide .vg-card.girl{background:#fce4ed}.r9guide .vg-card.support{background:#fff2b4}
+.r9guide .vg-sheet{border-collapse:collapse;width:100%;background:white;font-size:12px}.r9guide .vg-sheet td,.r9guide .vg-sheet th{border:1px solid #c4d4ce;padding:4px;text-align:left}.r9guide .vg-sheet th{background:#e4f2e8}
+.r9guide .vg-tabs{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.r9guide .vg-tabs span{background:#edf8ee;border:1px solid #bed8c4;padding:2px 5px}
+.r9guide .vg-bar{display:inline-block;height:7px;border-radius:4px;background:#326dba;margin:0 4px;vertical-align:middle}.r9guide .vg-bar.motion{background:#8eafd9;box-shadow:inset 0 0 0 1px #326dba}
+.r9guide .vg-more{border-top:1px solid #d7e2e6;margin:9px 0;padding-top:7px}.r9guide .vg-more>summary{cursor:pointer;font-weight:bold;color:#17568a;padding:7px 0}
+@media(max-width:540px){.r9guide .vg-row{grid-template-columns:1fr;gap:8px;padding:9px}.r9guide .vg-screen{font-size:12px}}
 </style>
 <style id="r9-ui60">
 /* ver.2.0 UI 最終調整：役割の色・カードの凡例・操作体系は維持し、画面だけを整える。 */
