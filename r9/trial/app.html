@@ -479,29 +479,30 @@ body.sidebar-closed #sidebar{visibility:hidden}
 <button onclick="openReport()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h6"/></svg> 提案資料</button><button onclick="printBoard()" title="編成全体と凡例をＡ３横で印刷"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg> 印刷</button>
 <button id="rightToggle" class="railBtn" aria-controls="savePane" onclick="toggleSavePanel()">保存 ◀</button></header>
 <div id="sidebar" role="complementary" aria-label="ガイド"><div class="railHead"><b>ガイド</b><button onclick="toggleSidebar()">閉じる</button></div>
- <section id="run-zone"><h3>① 名簿と編成条件を確認</h3> <button class="navitem" onclick="openRoster()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg> 名簿を見る・直す</button>
+ <section id="run-zone"><h3><span class="step-no" style="--step:#b91c1c">1</span>名簿と編成条件を確認</h3> <button class="navitem" onclick="openRoster()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg> 名簿を見る・直す</button>
  <button class="navitem" onclick="openSetup()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M9 4v6h4V4zM13 14v6h4v-6z"/></svg> 園の希望・組み合わせ</button>
  <button class="navitem" id="priorityBtn" onclick="openPriority()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h13M3 19h8"/></svg> 編成の優先順位</button>
-<h3 style="margin:15px 0 6px">② 編成案をつくる</h3><div id="autoSlot"><button id="start-auto" onclick="R9Compare.live()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg> 自動編成する</button></div>
+<h3 style="margin:15px 0 6px"><span class="step-no" style="--step:#1768cc">2</span>編成案をつくる</h3><div id="autoSlot"><button id="start-auto" onclick="R9Compare.live()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg> 自動編成する</button></div>
  <div id="run-hint"></div><small id="r9-change"></small>
  </section>
- <section class="sideBlock" id="tune" hidden><h3>③ 見比べて調整する</h3>
+ <section class="sideBlock" id="tune" hidden><h3><span class="step-no" style="--step:#115e59">3</span>見比べて調整する</h3>
  <div class="manualHint">
   <strong>手動で調整</strong>
   <div>カードに重ねる → <b>交換</b></div>
   <div>別の組の空白に置く → <b>移動</b></div>
   <div>右クリック・長押し → <b>固定・解除</b></div>
-  <div>左クリック → <b>詳細を表示</b></div>
+  <div>左クリック → <b>右側に詳細を表示</b></div>
  </div>
+ <div class="support-title">編成を検討するための情報</div>
  <button id="manualSwap" onclick="Review.manual(selectedStudent)"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg> 移動・交換を試す</button>
  <button id="findSwap" onclick="Review.find()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0M15 15l6 6"/></svg> 交換候補を探す</button>
  <button onclick="openValidation()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg> 配置を確認</button>
  </section>
- <section class="sideBlock" id="propose"><h3>④ 会議資料をつくる</h3><button class="navitem" onclick="openReport()">職員会議の提案資料</button></section>
- <section class="detailSlot" hidden><button id="hideDetail" onclick="clearChild();if(innerWidth<=950)toggleSidebar()">閉じる</button><h3>選んだ子の情報</h3><div id="detail-panel"></div></section>
+ <section class="sideBlock" id="propose"><h3><span class="step-no" style="--step:#7b1fa2">4</span>会議資料をつくる</h3><button class="navitem" onclick="openReport()">職員会議の提案資料</button></section>
+
    <div class="sidebar-section">
-    <div class="sidebar-title">検索・絞り込み</div>
-<label class="mask"><input type="checkbox" onchange="maskNames(this.checked)"> 氏名を隠す（ID表示）</label>
+    <div class="sidebar-title">🔍 検索・絞り込み</div>
+<div class="search-guide"><div>・下のボタンをクリックすると該当カードを強調表示</div><div>・カード右上のアイコンをクリックすると相手を表示</div></div>
 <button id="unmark" hidden onclick="focusKids()">強調を解除</button>
     <div class="search-wrap">
       <input type="text" id="search-input" class="filter-input" placeholder="氏名・ふりがな・IDで検索" oninput="handleSearch()">
@@ -539,7 +540,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
 
  <section class="sideBlock minor">
  <button onclick="openSettingsManual()">編成の考え方</button>
- <button onclick="resetAssignment()">配置をリセット</button>
+ 
  <p id="place">保存先はこのブラウザのみ</p>
  <p>架空名簿専用です。実名簿は入力しないでください。</p></section>
 </div>
@@ -565,7 +566,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
   <div id="board-container"><div class="loading">読み込み中...</div></div>
 </div>
 
-<aside id="savePane" aria-label="保存と履歴"><div class="railHead"><b>保存</b><button onclick="closePlans()">閉じる</button></div><div class="actions40"><div id="saveStatus" role="status" style="font-size:12px;line-height:1.5;padding:6px;color:#234358;background:#edf4fa;border-radius:5px;white-space:pre-line"></div><button id="historySave" class="keep" onclick="saveHistory()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-8h8v8"/></svg> ブラウザの履歴に保存</button><p>練習用です。配置をブラウザの履歴に残します。</p><button id="btn-save" onclick="saveToSheet()" title="このブラウザに名簿・設定・配置を保存"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-8h8v8"/></svg> 端末内に保存</button><p>名簿・条件・配置をこのブラウザに残します。</p></div><div class="railHead"><b>保存した案</b><button onclick="reloadPlans()">再読み込み</button></div><p class="hint">「今と比べる」で違いを確認できます。固定した子は動きません。</p><div id="plans-body"></div></aside>
+<aside id="savePane" aria-label="児童の詳細と保存"><div class="railHead"><b>詳細・保存</b><button onclick="closePlans()">閉じる</button></div><section class="detail62" aria-label="児童の詳細"><div class="railHead"><b>📋 詳細表示</b></div><div id="detail-empty62">児童カードを押すと、ここに表示します。</div><section class="detailSlot" hidden><button id="hideDetail" onclick="clearChild()" aria-label="詳細を閉じる">×</button><div id="detail-panel"></div></section></section><div class="railHead"><b>保存</b></div><div class="actions40"><div id="saveStatus" role="status" style="font-size:12px;line-height:1.5;padding:6px;color:#234358;background:#edf4fa;border-radius:5px;white-space:pre-line"></div><button id="historySave" class="keep" onclick="saveHistory()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-8h8v8"/></svg> ブラウザの履歴に保存</button><p>練習用です。配置をブラウザの履歴に残します。</p><button id="btn-save" onclick="saveToSheet()" title="このブラウザに名簿・設定・配置を保存"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-8h8v8"/></svg> 端末内に保存</button><p>名簿・条件・配置をこのブラウザに残します。</p></div><div class="railHead"><b>保存した案</b><button onclick="reloadPlans()">再読み込み</button></div><p class="hint">「今と比べる」で違いを確認できます。固定した子は動きません。</p><div id="plans-body"></div><div class="reset62"><button onclick="resetAssignment()">配置をリセット</button></div></aside>
 <div id="trial-overlay" class="hidden">
   <div class="trial-box">
     <div id="trial-title" style="font-weight:bold;">自動編成 試行中...</div>
@@ -807,15 +808,15 @@ body.sidebar-closed #sidebar{visibility:hidden}
    <p>複数項目に該当する児童も各人数の行では１人と数えます。２項目以上の行と重点２項目以上の行は重なり得るので、合計しません。「配慮２項目以上」「重点２項目以上」の人数は集団の確認用であり、直接の採点項目ではありません。実際に必要な支援は、数値だけでは決まりません。</p>
    <div class="mg-note"><b>例えば、行動の重点配慮がA組４名、B組２名、C組２名だったら。</b> 人数の最大差は２名です。同時に保護者との連携や特別支援の人数、園ごとの配置を見ます。条件を満たしながら差を縮められる交換候補があるかを第７章の手順で試します。</div>
    <h4>児童カードを読む</h4>
-   <div class="mg-card-example"><div class="mg-child"><div><small>ID 74</small><span>NG✓</span></div><div class="mg-card-numbers">検 105　長 2　運 3</div><b>児童名（例）</b><small>行動　申し送り</small></div><p><b>「標準」の表示例</b><br>左上はID、右上は関係の印。知能検査値・身長（小１、中２、大３）・運動（苦手１、普通２、得意３）と氏名、配慮の言葉が並びます。<br>「シンプル」「標準」「詳細」で情報量を変えます。</p></div>
+   <div class="mg-card-example"><div class="mg-child"><div><small>ID 74</small><span>NG✓</span></div><div class="mg-card-numbers">検 105　長 2　運 3</div><b>児童名（例）</b><small>行動　申し送り</small></div><p><b>「標準」の表示例</b><br>左上はID、右上は関係の印。知能検査値・身長（小１、中２、大３）・運動（苦手１、普通２、得意３）と氏名、配慮の言葉が並びます。<br>「名前のみ」「標準」「詳細」で情報量を変えます。「名前のみ」でも左の帯と枠線は残ります。上部の「匿名」を押すと氏名をIDに切り替えます。再度押すと氏名に戻ります。</p></div>
    <p>背景は水色が男子、桃色が女子、黄・緑は特別支援の区分です。左の帯は配慮の項目、太枠は行動・保護者・家庭の重点を示します。固定した児童は氏名が茶色になります。色・記号の詳細は左ガイドの「凡例　カードの読み方」を開いてください。</p>
    <div class="mg-table"><table><thead><tr><th>関係の印</th><th>配置の意味</th></tr></thead><tbody>
     <tr><td><b>NG?</b> ／ <b>NG✓</b> ／ <b>💔</b></td><td>別組指定。未配置あり／別組にできている／同組にしてしまっている。</td></tr>
     <tr><td><span class="mg-chain">赤い鎖</span> ／ 赤い鎖 ? ／ 赤い鎖 !</td><td>同組指定。全員同組／全員未配置／分かれたか一部未配置。</td></tr>
    </tbody></table></div>
-   <p>カード右上の関係の印を押すと本人と相手を強調します。もう一度押すと解除できます。左クリックで個人の詳細を開き、「同じ園の子を強調」も使えます。</p>
+   <p>カード右上の関係の印を押すと本人と相手を強調します。もう一度押すと解除できます。左クリックで右側の個人の詳細を開き、「同じ園の子を強調」も使えます。</p>
    <h4>探す・並べ替える・画面を広くする</h4>
-   <p>検索は氏名・ふりがな・ID、絞り込みは特別支援・行動・保護者・健康・言語・リーダー・別の組（NG）・同じ組（ペア）を使います。編成前の名簿表示でも上部の並べ替えが使えます。並べ替えは名簿順、五十音、身長、知能検査値、運動、リーダー、配慮、男子先、女子先の９種類です。「五十音」はふりがな順（同じ読みは名簿順、空欄は最後）。身長は小さい順、検査値・配慮は高い順です。カードの表示順だけを変えます。「名簿順」で戻せます。</p>
+   <p>左ガイドの「検索・絞り込み」では、下のボタンで該当カードを強調し、カード右上の関係の印で相手を強調します。検索は氏名・ふりがな・ID（匿名時はIDのみ）、絞り込みは特別支援・行動・保護者・健康・言語・リーダー・別の組（NG）・同じ組（ペア）を使います。編成前の名簿表示でも上部の並べ替えが使えます。並べ替えは名簿順、五十音、身長、知能検査値、運動、リーダー、配慮、男子先、女子先の９種類です。「五十音」はふりがな順（同じ読みは名簿順、空欄は最後）。身長は小さい順、検査値・配慮は高い順です。カードの表示順だけを変えます。「名簿順」で戻せます。</p>
   </div>
  </details>
  <details class="mg-chapter">
@@ -826,7 +827,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
     <tr><td>１人を別の組へ移動</td><td>カードを別の組の空白にドラッグして放す。</td></tr>
     <tr><td>２人を交換</td><td>カードを交換相手のカードに重ねて放す。</td></tr>
     <tr><td>動かしたくない児童を固定・解除</td><td><strong>カードを右クリック。</strong>もう一度右クリックすると解除。固定した児童は自動編成、交換、保存案の読み込みでも動きません。</td></tr>
-    <tr><td>個人の情報を見る</td><td>カードを左クリック。詳細欄が開きます。左クリックだけで固定状態は変わりません。</td></tr>
+    <tr><td>個人の情報を見る</td><td>カードを左クリック。右側の詳細表示が開きます。左クリックだけで固定状態は変わりません。</td></tr>
     <tr><td>変更を取り消す／やり直す</td><td>上部の「元に戻す」／「やり直す」。画面の配置や固定の変更を１手ずつ戻す・進める操作です。</td></tr>
    </tbody></table></div>
    <h4>交換相手を探す／決まっている相手と交換する</h4>
@@ -836,7 +837,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
    </tbody></table></div>
    <h4>変更前と変更後を比べる</h4>
    <ol><li>移動先・変更する児童、検査値の平均と分布、人数の変わる項目と園の結果を見ます。</li><li>納得できたら「この変更を反映する」。まだ調整が必要な場合は「途中の配置として反映する」が出ることがあります。反映後に条件を確認しながら調整します。</li><li>反映したくなければ「変更しない」。変更後に取り消す場合は「元に戻す」。</li></ol>
-   <p>候補が見つからなくても、他の調整方法がないと決まったわけではありません。全体を編成し直したいときは改めて「自動編成する」を押します。固定していない子は変わることがあります。固定した児童以外を一度未配置に戻したい場合は左にある「配置をリセット」を使います。固定した児童は残ります。</p>
+   <p>候補が見つからなくても、他の調整方法がないと決まったわけではありません。全体を編成し直したいときは改めて「自動編成する」を押します。固定していない子は変わることがあります。固定した児童以外を一度未配置に戻したい場合は右の「保存」を開き、最下部の「配置をリセット」を使います。固定した児童は残ります。</p>
   </div>
  </details>
  <details class="mg-chapter">
@@ -863,7 +864,7 @@ body.sidebar-closed #sidebar{visibility:hidden}
     <tr><td>文書に貼り付ける</td><td>「文書にコピー」で、提案資料の内容をコピーし、文書への貼り付けに利用できます。</td></tr>
    </tbody></table></div>
    <p>児童一覧を五十音順にしたいときは、先に「五十音」を選んでから「印刷」を押します。各園・学級の中でふりがな順になります。その他の並べ替えを選んでいる場合、印刷は名簿順です。印刷プレビューで用紙・向き・改ページを確認します。</p>
-   <div class="mg-note"><b>資料の取り扱いに注意。</b> 「氏名を隠す（ID表示）」を選ぶとカードと児童一覧はID表示になりますが、園や配慮情報は残ります。会議資料・案名・協議事項には児童名や個別の事情を不用意に記入せず、閲覧できる先生の範囲を確認してください。</div>
+   <div class="mg-note"><b>資料の取り扱いに注意。</b> 上部の「匿名」を選ぶとカードと児童一覧はID表示になりますが、園や配慮情報は残ります。会議資料・案名・協議事項には児童名や個別の事情を不用意に記入せず、閲覧できる先生の範囲を確認してください。</div>
   </div>
  </details>
  <details class="mg-chapter">
@@ -1807,6 +1808,7 @@ function syncSave(){
  btn.classList[changed||saveUnknown?'add':'remove']('unsaved');
  document.getElementById('rightToggle').classList[isDirty?'add':'remove']('dirty');
  document.getElementById('saveStatus').textContent=[text,saveMessage].filter(Boolean).join('\n');
+ const badge=document.getElementById('saveBadge62');if(badge){badge.textContent=!canStore?'一時利用中':saveUnknown?'保存結果を確認':isDirty?'未保存の変更あり':'変更なし';badge.classList.toggle('needs',isDirty||!canStore);}
  document.getElementById('saveStatus').dataset.state=!canStore||saveUnknown?'warning':changed?'changed':settings?'condition':'clean';
 }
 function markDirty(){syncSave()}
@@ -2315,16 +2317,17 @@ function updateIndicators(){
  const origin=sourceStatus(a);
  const n=violations(m,a,z).length,miss=m.missing.reduce((acc,v)=>acc+v.count,0);
  const girls=m.students.filter(s=>s.gender==='女').length;
- const info=empty?'<b>編成前</b> 男子 '+(m.n-girls)+'名　女子 '+girls+'名　／　'+m.k+'学級を予定':('<button onclick="openValidation()" class="'+(n||origin?'needs':'passed')+'">'+(n?'画面で要確認 '+n+'件':origin||'✓ 必須条件を満たしています')+'</button><span>未配置 '+z.un+'名</span><button onclick="openValidation()">園の希望・結果を見る ›</button>');
- document.getElementById('class-indicators').innerHTML='<div class="infoLine">'+info+(miss?'<button class="needs" onclick="openRoster()">未確認 '+miss+'件</button>':'')+'</div><div class="cardLevelGroup" role="group" aria-label="カード表示"><span class="sort-label">カード表示</span><div class="seg"><button data-level="short" onclick="level(this.dataset.level)">シンプル</button><button data-level="mid" onclick="level(this.dataset.level)">標準</button><button data-level="full" onclick="level(this.dataset.level)">詳細</button></div></div>';
+ const info=empty?'<b class="status62">編成前</b> 男子 '+(m.n-girls)+'名　女子 '+girls+'名　／　'+m.k+'学級を予定':('<button onclick="openValidation()" class="'+(n||origin?'needs':'passed')+'">'+(n?'画面で要確認 '+n+'件':origin||'✓ 必須条件を満たしています')+'</button><span class="status62">未配置 '+z.un+'名</span><button onclick="openValidation()">園の希望・結果を見る ›</button>');
+ document.getElementById('class-indicators').innerHTML='<div class="infoLine">'+info+(miss?'<button class="needs" onclick="openRoster()">未確認 '+miss+'件</button>':'')+'<button type="button" id="saveBadge62" class="status62 '+(isDirty||!canStore?'needs':'')+'" onclick="openPlans()">'+(!canStore?'一時利用中':saveUnknown?'保存結果を確認':isDirty?'未保存の変更あり':'変更なし')+'</button></div><div class="cardLevelGroup" role="group" aria-label="カード表示"><span class="sort-label">カード表示</span><button type="button" id="anonymous62" aria-pressed="'+hiddenNames+'" onclick="maskNames(!hiddenNames)" title="氏名をIDに切り替えます。もう一度押すと解除します。">匿名</button><div class="seg"><button data-level="short" onclick="level(this.dataset.level)" title="名前のみ。色帯と枠線は残ります。">名前のみ</button><button data-level="mid" onclick="level(this.dataset.level)">標準</button><button data-level="full" onclick="level(this.dataset.level)">詳細</button></div></div>';
  level(cardLevel);
  const r=document.getElementById('r9-change');if(r)r.textContent='';
  if(selectedStudent&&!getStudentById(selectedStudent))clearChild();
 }
-function clearChild(){selectedStudent=null;document.querySelector('.detailSlot').hidden=true;document.querySelectorAll('.chosen').forEach(c=>c.classList.remove('chosen'));}
+function clearChild(){selectedStudent=null;document.getElementById("detail-empty62").hidden=false;document.querySelector('.detailSlot').hidden=true;document.querySelectorAll('.chosen').forEach(c=>c.classList.remove('chosen'));}
 function showDetail(id){
  if(isLongPress){isLongPress=false;return;}const s=getStudentById(id);if(!s)return;selectedStudent=s.id;
- guidePanel(true);
+ if(document.body.classList.contains("save-closed"))openPlans();
+ document.getElementById("detail-empty62").hidden=true;
  document.querySelector('.detailSlot').hidden=false;
  document.querySelectorAll('.student-card').forEach(c=>c.classList.toggle('chosen',c.dataset.id===id));
  requestAnimationFrame(()=>{const panel=document.getElementById('detail-panel');panel.scrollIntoView({block:'nearest'});});
@@ -3838,6 +3841,60 @@ body.sidebar-closed #sidebar{margin-left:-252px}
   .btn:hover{transform:none!important}
  }
 }
+</style>
+
+<style id="r9-ui62">
+/* Basic2.0 / Basic3.0 共通UI。園・配慮項目・編成や保存の処理はR9のまま。 */
+@media screen{
+ #sidebar,#savePane{width:230px;flex-basis:230px}
+ #savePane{width:260px;flex-basis:260px}
+ #sidebar #run-zone,#sidebar .sideBlock,#sidebar .sidebar-section{padding:8px 10px}
+ #sidebar h3{display:flex;align-items:center;gap:5px;font-size:13px;margin:0 0 6px}
+ #sidebar .step-no{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:none;border-radius:50%;background:var(--step);font-size:12px;color:white;font-weight:750}
+ #sidebar #run-zone h3:nth-of-type(2){margin-top:9px!important;padding-top:9px}
+ #sidebar .navitem,#sidebar #tune button{justify-content:center;text-align:center;font-size:13px;min-height:35px}
+ #sidebar #propose .navitem{background:#7b1fa2;color:#fff;border-color:#7b1fa2}
+ #sidebar .search-guide{font-size:12px;line-height:1.5;margin:4px 0 7px;color:#43555d}
+ #sidebar .tag-btn{font-size:12px;min-height:28px}
+ #sidebar .manualHint{font-size:12px;line-height:1.5;margin:3px 0 7px}
+ #sidebar .support-title{margin:6px 0;padding-top:6px;border-top:1px solid #dfe6e9;font-weight:700;font-size:12px}
+ #main .workspaceBar{padding-inline:8px;gap:5px}
+ #main #class-indicators{padding-inline:8px;background:#f6f9fa;border-bottom:1px solid #d7e1e5;overflow:visible;gap:5px}
+ #class-indicators .cardLevelGroup{gap:4px;flex-wrap:wrap}
+ #class-indicators #anonymous62{font-size:12px;padding:4px 7px;border:1px solid #cbd6da;background:white;color:#344b52;border-radius:5px;min-height:28px;white-space:nowrap}
+ #class-indicators #anonymous62[aria-pressed=true]{background:#155fa9;color:white;border-color:#155fa9}
+ #class-indicators .infoLine{font-size:12px}
+ #class-indicators .infoLine .status62{display:inline-block;padding:3px 7px;border:1px solid #d5e2e5;border-radius:5px;background:white;color:#344b52;font-weight:650}
+ #class-indicators .infoLine .needs{background:#fff3df;color:#914b09;border-color:#f1c88c}
+ #class-indicators .infoLine .passed{background:#e9f5ef;color:#166534;border-color:#bedfce}
+ #compareTools{margin-inline:8px}
+ #board-container{padding:7px;background:#f2f6f8}
+ #board-container .desk .student-card{border-radius:5px}
+ #board-container .desk .card-row-4:empty{display:none}
+ body.shortCards #board-container .desk .card-stripe{display:flex!important}
+ body.shortCards #board-container .desk .student-card{border-color:#b3c4d3}
+ body.shortCards #board-container .desk .card-content{padding:3px;justify-content:center}
+ #savePane .detail62{flex:none;border-bottom:1px solid #dce5ef}
+ #savePane .detail62 .railHead{position:static}
+ #savePane #detail-empty62{font-size:12px;color:#50657c;padding:9px 11px;line-height:1.5}
+ #savePane .detailSlot{padding:8px 10px;background:#f6f9fc}
+ #savePane .detailSlot[hidden]{display:none}
+ #savePane .detailSlot #hideDetail{float:right;padding:3px 7px}
+ #savePane #detail-panel{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+ #savePane #detail-panel>b{display:block;font-size:15px;margin-bottom:2px}
+ #savePane #detail-panel button,#savePane #detail-panel select{font:inherit;border:1px solid #bed0df;border-radius:4px;background:white;color:#25435d;padding:4px 6px;margin:3px 0}
+ #savePane #detail-panel label{display:block}
+ #savePane #detail-panel .detail-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e4ebf1;padding:3px 0}
+ #savePane #detail-panel .detail-row b{text-align:right}
+ #savePane .actions40{padding:8px 10px 0}
+ #savePane .actions40>button{justify-content:center;text-align:center;font-size:13px;min-height:36px}
+ #savePane .actions40 p{margin:4px 0 8px}
+ #savePane .hint{margin:6px 10px}
+ #savePane .reset62{padding:8px 10px;border-top:1px solid #dce5ef;margin-top:8px}
+ #savePane .reset62 button{width:100%;min-height:32px;border-radius:6px;border:1px solid #d59a71;background:#fff7ed;color:#913511;font:inherit;font-weight:650;cursor:pointer}
+ @media(max-width:950px){#sidebar,#savePane{flex-basis:auto}#savePane{width:260px;max-width:93vw}}
+}
+@media print{#savePane{display:none!important}}
 </style>
 </body>
 </html>
