@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>名簿作成ガイド</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:365px;background:#f2f6f6;color:#203746;font:14px/1.65 system-ui,Meiryo,sans-serif;padding:12px}header{background:#125b55;color:white;padding:12px;border-radius:10px}h1{font-size:17px;margin:0}details{background:white;margin:10px 0;border:1px solid #cedddd;border-radius:9px;padding:10px}summary{cursor:pointer;color:#125b55;font-weight:bold;font-size:15px}p{margin:7px 0}aside{background:#fff4db;padding:8px;border-radius:5px}table{width:100%;border-collapse:collapse;text-align:center;margin:6px 0}td,th{border:1px solid #cfdddd;padding:3px}th{background:#e7f4f0}b{color:#124d50}summary:focus-visible{outline:2px solid #16828a}@media print{details{break-inside:avoid}}</style>
+<header><h1>名簿は４行目から</h1>１人につき１行です。１〜３行目は見出しと記入例なので、そのまま残します。</header><nav aria-label="作成する5枚のシート" style="display:flex;flex-wrap:wrap;gap:4px;margin:9px 0"><b style="background:#dcefe5;border-radius:4px;padding:3px 6px">設定</b><b style="background:#dcefe5;border-radius:4px;padding:3px 6px">名簿</b><span style="background:#fff;border:1px solid #cbd8dc;padding:2px 5px;border-radius:4px">NG</span><span style="background:#fff;border:1px solid #cbd8dc;padding:2px 5px;border-radius:4px">ペア（全員必ず）</span><span style="background:#fff;border:1px solid #cbd8dc;padding:2px 5px;border-radius:4px">ペア（だれか一人は）</span></nav><p style="font-size:13px;margin:0">緑の２枚は必須。残りは必要に応じて記入。</p>
+<details><summary>０　初めて導入するとき（メニューがない場合）</summary><p>配布ZIPのappにある4ファイルを登録・保存したうえで実行します。</p><p><b>拡張機能 → Apps Script → 関数 setupWorkbook を選ぶ → 実行</b></p><p>初回は権限を確認して承認します。実行完了後にスプレッドシートへ戻り、再読み込みすると「名簿作成ガイド」「📖 学級編成」のメニューが表示されます。５枚のシートも確認してから入力を始めます。詳しくは使い方の「0」をご覧ください。</p></details><details open><summary>１　「設定」で組名を確かめる</summary>
+<p>２行目から、１行に１組ずつ入力します。「組」は付けません。</p>
+<table><tr><th>行</th><th>Ａ 新しい組</th><th>Ｂ 今の組</th></tr><tr><td>２</td><td>A</td><td>1</td></tr><tr><td>３</td><td>B</td><td>2</td></tr><tr><td>４</td><td>C</td><td>3</td></tr></table>
+<p>組数が違えば、余った欄は空けます。</p><p>初期設定済みで「設定」「名簿」がないときは、担当者が「📖 学級編成」→「初期設定（不足シートを作成）」を実行します。</p></details>
+<details open><summary>２　「名簿」のＡ〜Ｄ列を入れる</summary>
+<p>今の１組の児童を入力する例です。</p>
+<table><tr><th>行</th><th>Ａ ID</th><th>Ｂ 氏名</th><th>Ｃ 性別</th><th>Ｄ 元組</th></tr><tr><td>4</td><td>101</td><td>学級 花子</td><td>女</td><td>1</td></tr><tr><td>5</td><td>102</td><td>学級 太郎</td><td>男</td><td>1</td></tr></table>
+<p><b>IDは学年全体で１人に１つ。</b>各組に１番がいる場合は、１組１番を101、２組１番を201にすると区別できます。元組は「設定」のＢ列と同じ表記にします。</p>
+<aside>初めて作るときは<b>Ｅ「新組」とＱ「ロック」は空欄</b>です。保存済みの値は消さずに残してください。</aside>
+<p>Excelからは列の順を確認し、見出しを除いてＡ４から「値のみ貼り付け」。Ｅ列を飛ばし、評価はＦ４から貼ります。</p></details>
+<details><summary>３　評価や配慮を記入する</summary>
+<p><b>Ｆ〜Ｈ　学力・運動・リーダー</b><br>１〜５で、５が最も高い評価です。未評価なら空欄にします。</p>
+<p><b>Ｉ　特支</b><br>１は知的障害学級、２は自閉症・情緒障害学級。該当しなければ空欄です。</p>
+<p><b>Ｊ〜Ｎ　不登校・保護者・学力不振・行動・友達関係</b><br>項目ごとに、なしは空欄か０、気になる場合は１、最優先で配慮する場合は２を入れます。</p>
+<p><b>Ｏ　健康</b><br>１はアレルギー、２は既往症です。数字は種類を表します。２の方が重いという意味はありません。</p>
+<p><b>Ｐ　ピアノ</b><br>１は弾ける、２は伴奏ができます。</p></details>
+<details><summary>４　別の組・同じ組にしたいとき</summary><p>必要なシートだけ使います。２行目から、１つのセルに名簿のIDを１つずつ入れます。次の例はそれぞれ別のケースです。</p><table aria-label="条件シートの入力例"><tr><th>シート</th><th>A</th><th>B</th><th>C</th></tr><tr><td>NG</td><td>101</td><td>102</td><td></td></tr><tr><td>全員必ず</td><td>101</td><td>102</td><td>103</td></tr><tr><td>だれか一人は</td><td><b>101</b></td><td>102</td><td>103</td></tr></table><p>「だれか一人は」のA列が本人です。すべて２行目から。例は別々のケースです。</p>
+<p><b>NG</b>　101と102を別の組にするなら、Ａ列に101、Ｂ列に102。</p>
+<p><b>ペア（全員必ず）</b>　赤い鎖<br>Ａ〜Ｃ列に101、102、103と入れると、３人全員を同じ組にする条件です。</p>
+<p><b>ペア（だれか一人は）</b>　シルバーの握手<br>同じ入力で、Ａ列の101が102か103の少なくとも１人と同じ組になる希望です。２人とも一緒でもかまいません。</p></details>
+<details><summary>５　入力を終えたら</summary><p>氏名のある行にIDの抜けや重複がないか確かめます。Webアプリを開き、組数と児童数、氏名・IDを元の名簿と照らし合わせます。児童カードを押すと右メニュー上部に詳細が表示されます。上部の「配置を確認」でNGやペアの照合も確かめます。注意が出たら該当欄を直して再読み込みします。</p><aside>編成中の案がある場合は、再読み込みの前に履歴に残してください。</aside></details></html>
