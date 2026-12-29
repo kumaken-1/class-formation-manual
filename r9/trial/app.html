@@ -2333,7 +2333,7 @@ function showDetail(id){
  requestAnimationFrame(()=>{const panel=document.getElementById('detail-panel');panel.scrollIntoView({block:'nearest'});});
  const knownText=FIELD_DEFS.map(f=>'<div class="detail-row"><span>'+esc(f.label)+'</span><b>'+(!known(s,f.key)?'未確認':esc(f.key==='iq'?s[f.key]:f.opts.find(x=>x[0]===s[f.key])?.[1]??s[f.key]))+'</b></div>').join('');
  const ng=(appData.relationshipIndex.ng[s.id]||[]).map(i=>displayKid(getStudentById(i))||'ID '+i),pair=(appData.relationshipIndex.pair[s.id]||[]).map(i=>displayKid(getStudentById(i))||'ID '+i);
- document.getElementById('detail-panel').innerHTML='<b>'+esc(displayKid(s))+'</b><div>'+esc(s.kindergarten)+'</div><button onclick="focusKids(selectedStudent,&quot;garden&quot;)">同じ園の子を強調</button><label>学級 '+selectHtml(s.assignedClass,[['','未配置'],...appData.config.classNames.map(c=>[c,c+'組'])],'onchange="moveSelected(this.value)" '+(s.locked?'disabled':''))+'</label><button class="btn btn-secondary" onclick="lockSelected()">'+(s.locked?'固定解除':'配置を固定')+'</button>'+knownText+(ng.length?'<div>別の学級にする指定：'+esc(ng.join('、'))+'</div>':'')+(pair.length?'<div>必ず同じ学級にする指定：'+esc(pair.join('、'))+'</div>':'');
+ document.getElementById('detail-panel').innerHTML='<b>'+esc(displayKid(s))+'</b><div class="detail-garden63"><span>'+esc(s.kindergarten)+'</span><button onclick="focusKids(selectedStudent,&quot;garden&quot;)">同じ園の子を強調</button></div><div class="detail-actions63"><label>学級 '+selectHtml(s.assignedClass,[['','未配置'],...appData.config.classNames.map(c=>[c,c+'組'])],'onchange="moveSelected(this.value)" '+(s.locked?'disabled':''))+'</label><button class="btn btn-secondary" onclick="lockSelected()">'+(s.locked?'固定解除':'配置を固定')+'</button></div>'+knownText+(ng.length?'<div class="detail-rel63">別の学級にする指定：'+esc(ng.join('、'))+'</div>':'')+(pair.length?'<div class="detail-rel63">必ず同じ学級にする指定：'+esc(pair.join('、'))+'</div>':'');
 }
 function moveSelected(c){
  const s=getStudentById(selectedStudent);if(!s||s.locked)return;
@@ -3895,6 +3895,28 @@ body.sidebar-closed #sidebar{margin-left:-252px}
  @media(max-width:950px){#sidebar,#savePane{flex-basis:auto}#savePane{width:260px;max-width:93vw}}
 }
 @media print{#savePane{display:none!important}}
+</style>
+
+<style id="r9-detail63">
+/* 右詳細のみ：余白と操作行を整理。値・機能・折り返しを残す。 */
+@media screen{
+ #savePane .detail62>.railHead{padding:5px 10px;min-height:0}
+ #savePane #detail-empty62{padding:6px 10px;line-height:1.4}
+ #savePane .detailSlot{position:relative;padding:4px 7px 6px}
+ #savePane .detailSlot #hideDetail{float:none;position:absolute;top:8px;right:12px;width:24px;height:24px;padding:0;font-size:13px;line-height:1}
+ #savePane #detail-panel{margin:0;padding:6px;min-height:0;box-shadow:none;font-size:12px;line-height:1.25}
+ #savePane #detail-panel>b{font-size:14px;line-height:1.3;padding-right:28px;margin-bottom:3px}
+ #savePane #detail-panel .detail-garden63{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 5px;margin:1px 0 3px}
+ #savePane #detail-panel .detail-garden63>span{min-width:0;overflow-wrap:anywhere}
+ #savePane #detail-panel .detail-actions63{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0 4px}
+ #savePane #detail-panel .detail-actions63 label{display:flex;align-items:center;gap:4px;flex:1 1 100px;margin:0;min-width:0}
+ #savePane #detail-panel .detail-actions63 select{flex:1;min-width:0}
+ #savePane #detail-panel .detail-garden63 button,#savePane #detail-panel .detail-actions63 button,#savePane #detail-panel .detail-actions63 select{margin:0;padding:2px 5px;min-height:25px;line-height:1.25;font-size:12px}
+ #savePane #detail-panel .detail-actions63 button{flex:none}
+ #savePane #detail-panel .detail-row{padding:1.5px 0;border-bottom:1px solid #e4ebf1;line-height:1.25;gap:5px}
+ #savePane #detail-panel .detail-row b{min-width:0;overflow-wrap:anywhere}
+ #savePane #detail-panel .detail-rel63{line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+}
 </style>
 </body>
 </html>
